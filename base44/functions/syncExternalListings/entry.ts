@@ -137,12 +137,14 @@ function resolveUpcomingDate(raw: string): string | null {
   const iso = normalizeDate(raw);
   if (!iso) return null;
   const today = new Date().toISOString().split('T')[0];
-  if (iso >= today) return iso;
+  // Reject anything more than 120 days out: a sale years away is a guessed year
+  // or stale source data, never a real upcoming event.
+  const horizon = new Date(Date.now() + 120 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  if (iso >= today && iso <= horizon) return iso;
+  // Either the date already passed or the model guessed a year: rebuild it from
+  // the month and day and take the nearest occurrence still to come.
   const monthDay = iso.slice(5);
   const year = new Date().getFullYear();
-  // Reject anything more than 90 days out: a sale a year away is stale source
-  // data, not an upcoming event.
-  const horizon = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
   for (const y of [year, year + 1]) {
     const candidate = `${y}-${monthDay}`;
     if (candidate >= today && candidate <= horizon) return candidate;
@@ -235,7 +237,7 @@ Deno.serve(async (req) => {
 
         console.log(`  Parsing ${source.source} with LLM...`);
         const llmResp = await b44.integrations.Core.InvokeLLM({
-          prompt: `You are a data extraction tool. Extract ALL yard sale, garage sale, and estate sale listings from this webpage content. For each listing, extract: title, description (what items are for sale), date (convert to YYYY-MM-DD, if a date range use the first date), start_time, end_time, general_location (neighborhood or cross streets), address (full street address if available), city, state (2-letter code), zip_code, categories (pick from: general, furniture, clothing, electronics, toys, antiques, books, sports, multi-family), and photo_indices (the IMAGE numbers below that belong to that listing, best photo first, at most 3). The IMAGE list is in page order, matching the order the sales appear, so assign each sale its own photos. Only include real listings that have at least a title AND a city AND a state. Skip navigation menus, ads, or non-listing content.${images.length ? `\n\nAVAILABLE IMAGES:\n${images.map((u, i) => `IMAGE ${i}: ${u}`).join('\n')}` : ''}\n\nWebpage content:\n\n${text}`,
+          prompt: `You are a data extraction tool. Today is ${new Date().toISOString().split('T')[0]}. Extract ALL yard sale, garage sale, and estate sale listings from this webpage content. Every sale you return happens on or after today; when a date is printed without a year, use the nearest upcoming year, never a year in the distant future. For each listing, extract: title, description (what items are for sale), date (convert to YYYY-MM-DD, if a date range use the first date), start_time, end_time, general_location (neighborhood or cross streets), address (full street address if available), city, state (2-letter code), zip_code, categories (pick from: general, furniture, clothing, electronics, toys, antiques, books, sports, multi-family), and photo_indices (the IMAGE numbers below that belong to that listing, best photo first, at most 3). The IMAGE list is in page order, matching the order the sales appear, so assign each sale its own photos. Only include real listings that have at least a title AND a city AND a state. Skip navigation menus, ads, or non-listing content.${images.length ? `\n\nAVAILABLE IMAGES:\n${images.map((u, i) => `IMAGE ${i}: ${u}`).join('\n')}` : ''}\n\nWebpage content:\n\n${text}`,
           response_json_schema: LISTING_SCHEMA,
         });
 
@@ -342,7 +344,7 @@ Deno.serve(async (req) => {
     // --- Phase 4: Geocode and prepare records ---
     // Nominatim allows one request per second, so a large batch would time out.
     // The daily workflow keeps running, so a capped batch still fills the site.
-    const MAX_PER_RUN = 40;
+    const MAX_PER_RUN = 60;
     const prepared = [];
     for (const listing of newListings.slice(0, MAX_PER_RUN)) {
       let lat: number | null = null;
