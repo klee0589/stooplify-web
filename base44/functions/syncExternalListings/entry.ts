@@ -34,12 +34,20 @@ const NATIONAL_SOURCES = [
   { url: 'https://www.estatesales.net/MN/Minneapolis', source: 'estatesales.net' },
 ];
 
+// Eight sources ran close to the function timeout, which would lose a whole
+// batch. Six finishes comfortably; the rotation still sweeps the rest.
 const NATIONAL_PER_RUN = 6;
-const rotationStart = Math.floor(Date.now() / 86400000) % NATIONAL_SOURCES.length;
-const rotatingSources = Array.from({ length: NATIONAL_PER_RUN }, (_, i) =>
-  NATIONAL_SOURCES[(rotationStart + i) % NATIONAL_SOURCES.length]
-);
-const SOURCES = [...LOCAL_SOURCES, ...rotatingSources];
+
+// Rotating per hour (not per day) means an extra manual run sweeps different
+// metros instead of re-reading the same pages. `rotation_offset` lets an admin
+// walk further around the list when they want more listings in one sitting.
+function buildSources(offset = 0) {
+  const rotationStart = (Math.floor(Date.now() / 3600000) + offset) % NATIONAL_SOURCES.length;
+  const rotatingSources = Array.from({ length: NATIONAL_PER_RUN }, (_, i) =>
+    NATIONAL_SOURCES[(rotationStart + i) % NATIONAL_SOURCES.length]
+  );
+  return [...LOCAL_SOURCES, ...rotatingSources];
+}
 
 const LISTING_SCHEMA = {
   type: "object",
@@ -208,6 +216,7 @@ Deno.serve(async (req) => {
     }
 
     const b44 = base44.asServiceRole;
+    const SOURCES = buildSources(Number(body.rotation_offset) || 0);
     const allListings: any[] = [];
 
     // --- Phase 1: Fetch directly-scrapeable sources ---
