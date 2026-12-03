@@ -353,7 +353,7 @@ Deno.serve(async (req) => {
     // --- Phase 4: Geocode and prepare records ---
     // Nominatim allows one request per second, so a large batch would time out.
     // The daily workflow keeps running, so a capped batch still fills the site.
-    const MAX_PER_RUN = 60;
+    const MAX_PER_RUN = 40;
     const prepared = [];
     for (const listing of newListings.slice(0, MAX_PER_RUN)) {
       let lat: number | null = null;
