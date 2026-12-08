@@ -30,7 +30,7 @@ export default function HolidayBanner() {
         </p>
         <Link
           to={createPageUrl('yard-sales')}
-          className="hidden shrink-0 rounded-full bg-holiday-gold px-3 py-1 text-xs font-semibold text-holiday-gold-foreground transition-opacity hover:opacity-90 sm:inline-flex"
+          className="hidden shrink-0 items-center justify-center rounded-full bg-holiday-gold px-4 py-1 text-xs font-semibold leading-none text-holiday-gold-foreground transition-opacity hover:opacity-90 sm:inline-flex"
         >
           Browse sales
         </Link>
