@@ -63,13 +63,7 @@ export default function HeroFlipWord({ className = '' }) {
         {word.split('').map((char, i) => (
           <Slot key={i} char={char} index={i} animate={!reduceMotion} />
         ))}
-        <span className="ml-[0.09em] inline-flex items-center gap-[0.055em]">
-          {SUFFIX.split('').map((char, i) => (
-            <span key={i} className={cellClass}>
-              <span className="block leading-none">{char}</span>
-            </span>
-          ))}
-        </span>
+        <span className="ml-[0.16em] font-heading">{SUFFIX}</span>
       </span>
     </span>
   );
