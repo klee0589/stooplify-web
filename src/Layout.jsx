@@ -442,7 +442,7 @@ function LayoutContent({ children, currentPageName }) {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         className={`${isMobileWeb ? 'hidden' : ''} fixed top-0 left-0 right-0 z-[1000] transition-all duration-300 ${
-        isScrolled ? 'bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800 shadow-sm' : 'bg-transparent'}`
+        isScrolled ? 'bg-card/85 backdrop-blur-md border-b border-border shadow-sm' : 'bg-transparent'}`
         }
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
         role="banner">

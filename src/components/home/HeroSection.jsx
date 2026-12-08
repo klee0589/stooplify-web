@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
-import { MapPin, Plus, ArrowRight, Sparkles, Loader2 } from 'lucide-react';
+import { MapPin, Plus, ArrowRight, Sparkles, Loader2, Snowflake } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/lib/trackEvent';
 import { activeSaleQuery } from '@/lib/listingLifecycle';
@@ -75,6 +75,11 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -top-24 right-[10%] h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
         <div className="absolute bottom-0 left-[5%] h-56 w-56 rounded-full bg-accent-warm/10 blur-3xl" />
+        {/* Seasonal: Christmas / New Year snowflakes */}
+        <Snowflake className="absolute left-[6%] top-16 h-6 w-6 text-primary/20" />
+        <Snowflake className="absolute left-[38%] bottom-10 h-4 w-4 text-accent-warm/25" />
+        <Snowflake className="absolute right-[44%] top-10 h-4 w-4 text-holiday-gold/50" />
+        <Snowflake className="absolute bottom-16 right-[47%] hidden h-5 w-5 text-primary/20 lg:block" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-24">
@@ -92,8 +97,8 @@ export default function HeroSection() {
               transition={{ delay: 0.1, ease }}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs sm:text-sm font-medium text-muted-foreground shadow-card"
             >
-              <span className="h-2 w-2 rounded-full bg-accent-warm animate-pulse" />
-              Now live across the United States
+              <Snowflake className="h-3.5 w-3.5 text-accent-warm" />
+              Holiday sales are live across the United States
             </motion.span>
 
             <motion.h1
