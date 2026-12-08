@@ -6,6 +6,7 @@ import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/lib/trackEvent';
 import { activeSaleQuery } from '@/lib/listingLifecycle';
 import SEO from '../components/SEO';
+import HolidayBanner from '../components/home/HolidayBanner';
 import HeroSection from '../components/home/HeroSection';
 import QuickNav from '../components/home/QuickNav';
 import WeekendSales from '../components/home/WeekendSales';
@@ -110,6 +111,7 @@ export default function Home() {
         structuredData={structuredData}
       />
 
+      <HolidayBanner />
       <HeroSection />
       <QuickNav />
       <Suspense fallback={<div className="h-96 bg-muted animate-pulse" />}>

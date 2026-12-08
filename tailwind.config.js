@@ -41,6 +41,10 @@ module.exports = {
   				DEFAULT: 'hsl(var(--accent-warm))',
   				foreground: 'hsl(var(--accent-warm-foreground))'
   			},
+  			'holiday-gold': {
+  				DEFAULT: 'hsl(var(--holiday-gold))',
+  				foreground: 'hsl(var(--holiday-gold-foreground))'
+  			},
   			secondary: {
   				DEFAULT: 'hsl(var(--secondary))',
   				foreground: 'hsl(var(--secondary-foreground))'
