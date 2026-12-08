@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { useTranslation } from '../translations';
 import { useQuery } from '@tanstack/react-query';
 import HeroPhotoCard from './HeroPhotoCard';
+import HeroFlipWord from './HeroFlipWord';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -107,8 +108,11 @@ export default function HeroSection() {
               transition={{ delay: 0.2, ease }}
               className="mt-6 text-display font-heading font-bold text-foreground"
             >
-              Find stoop sales{' '}
-              <span className="text-primary">anywhere in the US</span>
+              <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 lg:justify-start">
+                <span>Find</span>
+                <HeroFlipWord />
+              </span>
+              <span className="mt-3 block text-primary">anywhere in the US</span>
             </motion.h1>
 
             <motion.p
