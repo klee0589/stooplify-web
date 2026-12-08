@@ -3,11 +3,16 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 // Airport-style split-flap board for the hero headline: fixed character slots,
 // each one flapping over in sequence, the way a departure board rolls over.
-const WORDS = ['STOOP SALES', 'GARAGE SALES', 'YARD SALES'];
+// Only the type of sale flips; "SALES" stays put like a fixed line on the board.
+const WORDS = ['STOOP', 'GARAGE', 'YARD', 'FLEA'];
+const SUFFIX = 'SALES';
 const SLOTS = Math.max(...WORDS.map((word) => word.length));
 const HOLD_MS = 2600;
 const SLOT_STAGGER_MS = 55;
 const ease = [0.22, 1, 0.36, 1];
+
+const cellClass =
+  'inline-flex h-[1.16em] w-[0.68em] items-center justify-center overflow-hidden rounded-[0.09em] bg-primary text-primary-foreground';
 
 function Slot({ char, index, animate }) {
   const [shown, setShown] = useState(char);
@@ -22,8 +27,11 @@ function Slot({ char, index, animate }) {
     return () => clearTimeout(timer);
   }, [char, shown, index]);
 
+  // Unused slots keep their width so the fixed "SALES" never shifts.
+  if (char === ' ') return <span className="h-[1.16em] w-[0.68em]" aria-hidden="true" />;
+
   return (
-    <span className="inline-flex h-[1.16em] w-[0.68em] items-center justify-center overflow-hidden rounded-[0.09em] bg-primary text-primary-foreground [perspective:420px]">
+    <span className={`${cellClass} [perspective:420px]`}>
       <motion.span
         key={flip}
         initial={flip === 0 || !animate ? false : { rotateX: -90, opacity: 0.4 }}
@@ -49,12 +57,19 @@ export default function HeroFlipWord({ className = '' }) {
   const word = WORDS[index].padEnd(SLOTS, ' ');
 
   return (
-    <span className={`inline-flex items-center gap-[0.055em] align-middle font-mono font-bold tracking-tight text-[1.75rem] sm:text-[2.2rem] lg:text-[2.5rem] ${className}`}>
-      <span className="sr-only">{WORDS[index].toLowerCase()}</span>
+    <span className={`inline-flex items-center align-middle font-mono font-bold tracking-tight text-[1.75rem] sm:text-[2.2rem] lg:text-[2.5rem] ${className}`}>
+      <span className="sr-only">{`${WORDS[index].toLowerCase()} sales`}</span>
       <span aria-hidden="true" className="inline-flex items-center gap-[0.055em]">
         {word.split('').map((char, i) => (
           <Slot key={i} char={char} index={i} animate={!reduceMotion} />
         ))}
+        <span className="ml-[0.09em] inline-flex items-center gap-[0.055em]">
+          {SUFFIX.split('').map((char, i) => (
+            <span key={i} className={cellClass}>
+              <span className="block leading-none">{char}</span>
+            </span>
+          ))}
+        </span>
       </span>
     </span>
   );
