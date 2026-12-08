@@ -29,7 +29,9 @@ export default function AddressDisplay({ sale, isAttending, showIcon = true }) {
         )}
         <div className="flex-1">
           {showIcon && <p className="text-xs text-gray-500 mb-1">Location</p>}
-          <p className="font-semibold text-[#2E3A59]">{sale.address}</p>
+          <p className="font-semibold text-[#2E3A59]">
+            {sale.address || sale.general_location || `${sale.city}, ${sale.state}`}
+          </p>
           <p className="text-gray-600">{sale.city}, {sale.state} {sale.zip_code}</p>
           {isAttending && (
             <motion.div
