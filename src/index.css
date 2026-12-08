@@ -4,94 +4,106 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  SEASONAL THEME: Christmas / New Year (active through New Year).
+  To switch back to the normal brand, restore these values:
+  background 0 0% 98%, foreground/card-foreground 222 47% 11%,
+  primary 206 92% 46% (#0984E3), accent-warm 12 70% 61% (#E17055),
+  neutrals 210 40% 96% / 215 16% 47%, border/input 214 32% 91%,
+  dark: background 222 47% 11%, card 217 33% 17%, primary 206 92% 60%.
+*/
 @layer base {
   :root {
     /* Surfaces */
-    --background: 0 0% 98%;
-    --foreground: 222 47% 11%;
+    --background: 40 30% 98%;        /* warm snow */
+    --foreground: 165 30% 12%;       /* deep pine ink */
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 165 30% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 165 30% 12%;
 
-    /* Brand — base blue + warm amber accent */
-    --primary: 206 92% 46%;             /* #0984E3 */
+    /* Brand — holiday pine green + cranberry + gold */
+    --primary: 158 72% 24%;          /* pine green */
     --primary-foreground: 0 0% 100%;
-    --accent-warm: 12 70% 61%;          /* #E17055 */
+    --accent-warm: 345 76% 42%;      /* cranberry */
     --accent-warm-foreground: 0 0% 100%;
+    --holiday-gold: 41 90% 50%;
+    --holiday-gold-foreground: 165 30% 12%;
 
     /* Neutrals */
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 40% 94%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 72% 51%;
+    --secondary: 150 20% 95%;
+    --secondary-foreground: 165 30% 12%;
+    --muted: 150 20% 94%;
+    --muted-foreground: 160 12% 40%;
+    --accent: 150 20% 93%;
+    --accent-foreground: 165 30% 12%;
+    --destructive: 0 78% 52%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 206 92% 46%;
+    --border: 150 18% 87%;
+    --input: 150 20% 88%;
+    --ring: 158 72% 24%;
 
-    --chart-1: 206 92% 46%;
-    --chart-2: 12 70% 61%;
+    --chart-1: 158 72% 30%;
+    --chart-2: 345 76% 48%;
     --chart-3: 41 90% 50%;
     --chart-4: 175 55% 42%;
-    --chart-5: 262 60% 58%;
+    --chart-5: 285 55% 55%;
     --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 206 92% 46%;
+    --sidebar-background: 40 30% 98%;
+    --sidebar-foreground: 165 30% 12%;
+    --sidebar-primary: 158 72% 24%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 94%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 206 92% 46%;
+    --sidebar-accent: 150 20% 93%;
+    --sidebar-accent-foreground: 165 30% 12%;
+    --sidebar-border: 150 18% 87%;
+    --sidebar-ring: 158 72% 24%;
 
     --font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --card: 217 33% 17%;
-    --card-foreground: 210 40% 98%;
-    --popover: 217 33% 17%;
-    --popover-foreground: 210 40% 98%;
+    --background: 168 32% 7%;
+    --foreground: 40 30% 97%;
+    --card: 168 26% 11%;
+    --card-foreground: 40 30% 97%;
+    --popover: 168 26% 11%;
+    --popover-foreground: 40 30% 97%;
 
-    --primary: 206 92% 60%;
-    --primary-foreground: 222 47% 11%;
-    --accent-warm: 12 74% 66%;
-    --accent-warm-foreground: 222 47% 11%;
+    --primary: 155 58% 45%;
+    --primary-foreground: 168 40% 8%;
+    --accent-warm: 345 72% 58%;
+    --accent-warm-foreground: 0 0% 100%;
+    --holiday-gold: 41 88% 58%;
+    --holiday-gold-foreground: 168 40% 8%;
 
-    --secondary: 217 33% 20%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 20%;
-    --muted-foreground: 215 20% 68%;
-    --accent: 217 33% 22%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 40%;
+    --secondary: 168 18% 18%;
+    --secondary-foreground: 40 30% 97%;
+    --muted: 168 18% 18%;
+    --muted-foreground: 150 12% 68%;
+    --accent: 168 18% 20%;
+    --accent-foreground: 40 30% 97%;
+    --destructive: 0 63% 38%;
     --destructive-foreground: 0 0% 98%;
-    --border: 217 33% 24%;
-    --input: 217 33% 24%;
-    --ring: 206 92% 60%;
+    --border: 168 18% 20%;
+    --input: 168 18% 20%;
+    --ring: 155 58% 45%;
 
-    --chart-1: 206 92% 60%;
-    --chart-2: 12 70% 66%;
+    --chart-1: 155 58% 45%;
+    --chart-2: 345 72% 58%;
     --chart-3: 41 88% 58%;
-    --chart-4: 175 55% 55%;
-    --chart-5: 262 65% 70%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 280 65% 60%;
 
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 206 92% 60%;
-    --sidebar-primary-foreground: 222 47% 11%;
-    --sidebar-accent: 217 33% 20%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 24%;
-    --sidebar-ring: 206 92% 60%;
+    --sidebar-background: 168 32% 7%;
+    --sidebar-foreground: 40 30% 97%;
+    --sidebar-primary: 155 58% 45%;
+    --sidebar-primary-foreground: 168 40% 8%;
+    --sidebar-accent: 168 18% 18%;
+    --sidebar-accent-foreground: 40 30% 97%;
+    --sidebar-border: 168 18% 20%;
+    --sidebar-ring: 155 58% 45%;
   }
 }
 
