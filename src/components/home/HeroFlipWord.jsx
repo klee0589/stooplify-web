@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 // each one flapping over in sequence, the way a departure board rolls over.
 // Only the type of sale flips; "SALES" stays put like a fixed line on the board.
 const WORDS = ['STOOP', 'GARAGE', 'YARD', 'FLEA'];
-const SUFFIX = 'SALES';
 const SLOTS = Math.max(...WORDS.map((word) => word.length));
 const HOLD_MS = 2600;
 const SLOT_STAGGER_MS = 55;
@@ -57,13 +56,12 @@ export default function HeroFlipWord({ className = '' }) {
   const word = WORDS[index].padEnd(SLOTS, ' ');
 
   return (
-    <span className={`inline-flex items-center align-middle font-mono font-bold tracking-tight text-[1.75rem] sm:text-[2.2rem] lg:text-[2.5rem] ${className}`}>
-      <span className="sr-only">{`${WORDS[index].toLowerCase()} sales`}</span>
+    <span className={`inline-flex items-center align-middle font-mono font-bold tracking-tight text-[0.85em] ${className}`}>
+      <span className="sr-only">{WORDS[index].toLowerCase()}</span>
       <span aria-hidden="true" className="inline-flex items-center gap-[0.055em]">
         {word.split('').map((char, i) => (
           <Slot key={i} char={char} index={i} animate={!reduceMotion} />
         ))}
-        <span className="ml-[0.16em] font-heading">{SUFFIX}</span>
       </span>
     </span>
   );

@@ -111,6 +111,7 @@ export default function HeroSection() {
               <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 lg:justify-start">
                 <span>Find</span>
                 <HeroFlipWord />
+                <span>SALES</span>
               </span>
               <span className="mt-3 block text-primary">anywhere in the US</span>
             </motion.h1>
