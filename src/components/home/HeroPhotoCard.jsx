@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MapPin, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import HomePhoto from './HomePhoto';
+import HeroFlipLabel from './HeroFlipLabel';
 
 export default function HeroPhotoCard({ photos: heroPhotos = [] }) {
   const [failedPhotos, setFailedPhotos] = useState([]);
@@ -36,7 +37,8 @@ export default function HeroPhotoCard({ photos: heroPhotos = [] }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/85 sm:text-xs">{showLivePhoto ? 'From the community' : 'The joy of a good find'}</p>
-            <p className="mt-2 max-w-[12rem] font-heading text-xl font-semibold leading-tight text-white sm:text-2xl">A little wandering.<br />A great find.</p>
+            <HeroFlipLabel className="mt-1.5 font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl" />
+            <p className="mt-2 max-w-[13rem] text-xs text-white/80">Whatever you call it, it is happening near you.</p>
           </div>
         </div>
 
