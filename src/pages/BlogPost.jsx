@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import ReactMarkdown from 'react-markdown';
+import BlogParagraph from '@/components/blog/BlogParagraph';
 import { format } from 'date-fns';
 
 const ui = {
@@ -273,7 +274,7 @@ export default function BlogPost() {
               h2: ({ children }) => <h2 className="text-3xl font-bold text-gray-900 dark:text-white mt-20 mb-8" style={{ fontFamily: 'Poppins, sans-serif' }}>{children}</h2>,
               h3: ({ children }) => <h3 className="text-2xl font-bold text-gray-900 dark:text-white mt-16 mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>{children}</h3>,
               h4: ({ children }) => <h4 className="text-xl font-bold text-gray-900 dark:text-white mt-12 mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>{children}</h4>,
-              p: ({ children }) => <p className="text-lg leading-relaxed mb-8 text-gray-700 dark:text-gray-300" style={{ fontFamily: 'Inter, sans-serif' }}>{children}</p>,
+              p: BlogParagraph,
               a: ({ href, children }) => <a href={href} className="text-[#14B8FF] font-medium hover:underline" target="_blank" rel="noopener noreferrer">{children}</a>,
               strong: ({ children }) => <strong className="font-semibold text-gray-900 dark:text-white">{children}</strong>,
               ul: ({ children }) => <ul className="list-disc pl-8 my-10 space-y-3" style={{ fontFamily: 'Inter, sans-serif' }}>{children}</ul>,
