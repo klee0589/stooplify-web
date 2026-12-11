@@ -1,3 +1,4 @@
+import ListingSource from '@/components/sales/ListingSource';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet';
@@ -312,7 +313,7 @@ export default function SaleMap({ sales, center, focus, onVisibleSalesChange }) 
               >
                 <Popup>
                   <div className="p-4">
-                    {sale.photos?.length > 0 && (
+                    {!sale.is_imported && sale.photos?.length > 0 && (
                       <div className="w-full h-28 rounded-xl overflow-hidden mb-3">
                         <img src={sale.photos[0]} alt={sale.title} className="w-full h-full object-cover" />
                       </div>
@@ -320,14 +321,15 @@ export default function SaleMap({ sales, center, focus, onVisibleSalesChange }) 
                     <h3 className="font-bold text-[#2E3A59] mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
                       {sale.title}
                     </h3>
+                    <ListingSource sale={sale} />
                     <div className="space-y-1 text-sm text-gray-600 mb-3">
                       <div className="flex items-center gap-2">
                         <Calendar className="w-3.5 h-3.5 text-[#14B8FF]" />
-                        <span>{sale.date ? format(new Date(sale.date), 'EEE, MMM d') : 'Date TBD'}</span>
+                        <span>{sale.date ? format(new Date(sale.date + 'T12:00:00'), 'EEE, MMM d') : 'Date TBD'}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Clock className="w-3.5 h-3.5 text-[#F5A623]" />
-                        <span>{sale.start_time || '8 AM'} - {sale.end_time || '2 PM'}</span>
+                        <span>{[sale.start_time, sale.end_time].filter(t => typeof t === 'string' && /\d/.test(t)).join(' – ') || 'Confirm hours'}</span>
                       </div>
                     </div>
                     <Link
@@ -386,7 +388,7 @@ function ClusterMarker({ position, cluster, icon }) {
                 <p className="font-medium text-[#2E3A59] text-sm mb-1">{sale.title}</p>
                 <p className="text-xs text-gray-600 flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
-                  {sale.date ? format(new Date(sale.date), 'MMM d') : 'Date TBD'}
+                  {sale.date ? format(new Date(sale.date + 'T12:00:00'), 'MMM d') : 'Date TBD'}
                 </p>
               </Link>
             ))}

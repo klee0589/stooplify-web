@@ -1,3 +1,5 @@
+import WeekendFilters from '@/components/seo/WeekendFilters';
+import ListingSource from '@/components/sales/ListingSource';
 import { saleArea } from '@/lib/saleArea.mjs';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -61,6 +63,10 @@ export default function WeekendSalesPage({ config }) {
     }
   });
 
+  const [region, setRegion] = useState('');
+  const [day, setDay] = useState('');
+  const [direct, setDirect] = useState(false);
+  const matches = sales.filter(s => (!region || s.state === region) && (!day || s.date === day) && (!direct || !s.is_imported));
   const dynamicMetaTitle = metaTitle.replace('{date}', weekendLabel);
   const dynamicH1 = h1.replace('{date}', weekendLabel);
 
@@ -108,12 +114,13 @@ export default function WeekendSalesPage({ config }) {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        {sales.length > 0 && <WeekendFilters {...{sales,region,setRegion,day,setDay,direct,setDirect}} />}
         {/* Live count */}
         {!isLoading && (
           <div className="flex items-center gap-3 mb-8">
             <div className="flex items-center gap-2 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 px-4 py-2 rounded-full text-sm font-medium">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              {sales.length} sale{sales.length !== 1 ? 's' : ''} found this weekend
+              <span aria-live="polite">{matches.length} of {sales.length} listings</span>
             </div>
             <span className="text-gray-400 text-sm">Updated live</span>
           </div>
@@ -137,17 +144,20 @@ export default function WeekendSalesPage({ config }) {
                 List Your Sale Free
               </Button>
             </div>
+          ) : !matches.length ? (
+            <div className="rounded-xl bg-muted p-5 text-foreground"><p>No listings match these filters.</p><button type="button" className="mt-3 underline" onClick={() => { setRegion(""); setDay(""); setDirect(false); }}>Show all weekend listings</button></div>
           ) : (
             <div className="grid md:grid-cols-2 gap-4">
-              {sales.map((sale, i) => (
-                <motion.div key={sale.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+              {matches.map((sale, i) => (
+                <motion.div key={sale.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 6) * 0.04 }}>
                   <Link to={createPageUrl('YardSaleDetails') + `?id=${sale.id}`}
                     className="block bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#FF6F61] hover:shadow-lg transition-all group">
-                    {sale.photos?.[0] && (
+                    {!sale.is_imported && sale.photos?.[0] && (
                       <div className="aspect-video rounded-lg overflow-hidden mb-3 bg-gray-100">
                         <img src={sale.photos[0]} alt={sale.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                       </div>
                     )}
+                    <ListingSource sale={sale} />
                     <div className="flex justify-between items-start mb-2">
                       <h3 className="font-semibold text-gray-900 dark:text-white group-hover:text-[#FF6F61] transition-colors">{sale.title}</h3>
                       <ArrowRight className="w-4 h-4 text-[#FF6F61] opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-0.5" />
@@ -155,7 +165,7 @@ export default function WeekendSalesPage({ config }) {
                     <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
                       <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{format(parseISO(sale.date), 'EEE, MMM d')}</span>
                       {sale.start_time && <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{sale.start_time}</span>}
-                      <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{sale.general_location}</span>
+                      <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{[sale.city || sale.general_location, sale.state].filter(Boolean).join(', ')}</span>
                     </div>
                     {sale.categories && sale.categories.length > 0 && (
                       <div className="flex gap-1 mt-2">
@@ -183,12 +193,10 @@ export default function WeekendSalesPage({ config }) {
           </h2>
           <div className="prose prose-sm max-w-none dark:prose-invert text-gray-600 dark:text-gray-300 space-y-3">
             <p>
-              Stooplify automatically surfaces all stoop sales, yard sales, and garage sales happening near you this weekend.
-              Listings are posted by real sellers in your neighborhood — browse by map, filter by category, or enable
-              smart alerts to get notified the moment a new sale goes live.
+              Start with a state and a day. Look for two stops in the same town, check the closing times and confirm whether each event allows walk-ins. Use the host filter to see only listings submitted directly to Stooplify.
             </p>
             <ul className="list-disc pl-5 space-y-1">
-              <li>Arrive early — the best items sell in the first hour</li>
+              <li>For a bulky find, ask when the seller needs it collected.</li>
               <li>Bring cash and Venmo/CashApp for flexibility</li>
               <li>Use the map view on Stooplify to plan your route efficiently</li>
               <li>Check back Friday evening for fresh weekend listings</li>

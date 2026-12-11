@@ -1,3 +1,5 @@
+import ListingSource from '@/components/sales/ListingSource';
+import ListingCover from '@/components/sales/ListingCover';
 import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -503,7 +505,7 @@ export default function YardSaleDetails() {
     );
   }
 
-  const photos = sale.photos || [];
+  const photos = sale.is_imported ? [] : sale.photos || [];
 
   const averageRating = reviews.length > 0 
     ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length 
@@ -595,8 +597,8 @@ export default function YardSaleDetails() {
         url={`https://stooplify.com/YardSaleDetails?id=${saleId}`}
         canonical={`https://stooplify.com/YardSaleDetails?id=${saleId}`}
         type="event"
-        noindex={isExpired}
-        structuredData={structuredData}
+        noindex={isExpired || !!sale.is_imported}
+        structuredData={sale.is_imported ? undefined : structuredData}
       />
 
       {/* Host Edit Banner */}
@@ -647,7 +649,7 @@ export default function YardSaleDetails() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 w-full min-w-0">
-          <SaleGallery photos={photos} title={sale.title} />
+          {photos.length ? <SaleGallery photos={photos} title={sale.title} /> : <div className="overflow-hidden rounded-2xl h-64"><ListingCover sale={sale} /></div>}
 
           {/* Details */}
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} className="space-y-6 min-w-0 w-full">
@@ -665,13 +667,14 @@ export default function YardSaleDetails() {
                   })}
                 </div>
               )}
-              <TrustBadges seller={seller} />
+              {!sale.is_imported && <TrustBadges seller={seller} />}
             </div>
 
             <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight">
               {sale.title}
             </h1>
 
+            <ListingSource sale={sale} details />
             <SaleDateTimeCards sale={sale} t={t} />
 
             <div className="bg-card border border-border p-5 rounded-2xl shadow-card">
@@ -682,7 +685,7 @@ export default function YardSaleDetails() {
               isAttending={isAttending}
               onToggleAttend={() => attendanceMutation.mutate()}
               onDirections={handleGetDirections}
-              showChat={!isOwner}
+              showChat={!isOwner && !sale.is_imported}
               onChat={() => scrollToMessages(false)}
               isFavorite={isFavorite}
               onToggleFavorite={() => favoriteMutation.mutate()}
@@ -704,9 +707,9 @@ export default function YardSaleDetails() {
               </div>
             )}
 
-            <SalePaymentOptions sale={sale} />
+            {!sale.is_imported && <SalePaymentOptions sale={sale} />}
 
-            <SaleHostCard
+            {!sale.is_imported && <SaleHostCard
               sale={sale}
               seller={seller}
               sellerSalesCount={sellerSalesCount}
@@ -714,7 +717,7 @@ export default function YardSaleDetails() {
               sellerReviewsCount={sellerReviews.length}
               isOwner={isOwner}
               onMessage={() => scrollToMessages(true)}
-            />
+            />}
 
             <SafetyNote />
 
@@ -766,7 +769,7 @@ export default function YardSaleDetails() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
           {isOwner ? (
             <QRCodeDisplay saleId={saleId} saleTitle={sale.title} saleAddress={[sale.address, sale.city, sale.state].filter(Boolean).join(', ')} />
-          ) : user ? (
+          ) : user && !sale.is_imported ? (
             <div className="bg-card border border-border rounded-2xl p-6 shadow-card">
               <h3 className="font-heading font-semibold text-foreground mb-4">📱 Are you at this sale?</h3>
               <ScanQRButton saleId={saleId} sale={sale} user={user} />
@@ -797,7 +800,7 @@ export default function YardSaleDetails() {
           </div>
         )}
 
-        {(sale.created_by || sale.created_by_id) && user && !isOwner && (
+        {!sale.is_imported && (sale.created_by || sale.created_by_id) && user && !isOwner && (
           <div id="message-section" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 mt-12">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
               <MessageThread yardSale={sale} seller={seller || { email: sale.created_by }} />
@@ -820,7 +823,7 @@ export default function YardSaleDetails() {
       </div>
 
       <ReportModal sale={sale} isOpen={isReportModalOpen} onClose={() => setIsReportModalOpen(false)} />
-      <ShareModal sale={sale} isOpen={isShareModalOpen} onClose={() => setIsShareModalOpen(false)} />
+      <ShareModal sale={sale.is_imported ? { ...sale, photos: [] } : sale} isOpen={isShareModalOpen} onClose={() => setIsShareModalOpen(false)} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import ListingSource from '@/components/sales/ListingSource';
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -101,7 +102,7 @@ export default function SalePage() {
     );
   }
 
-  const photos = sale.photos || [];
+  const photos = sale.is_imported ? [] : sale.photos || [];
   const cityLower = (sale.city || '').toLowerCase();
   const cityPage = Object.entries(CITY_PAGE_MAP).find(([k]) => cityLower.includes(k))?.[1];
   const canonicalUrl = `https://stooplify.com${buildSaleUrl(sale)}`;
@@ -213,7 +214,8 @@ export default function SalePage() {
         url={canonicalUrl}
         canonical={canonicalUrl}
         type="event"
-        structuredData={structuredData}
+        noindex={!!sale.is_imported}
+        structuredData={sale.is_imported ? undefined : structuredData}
       />
 
       {/* Breadcrumb */}
@@ -265,6 +267,7 @@ export default function SalePage() {
               </h1>
             </div>
 
+            <ListingSource sale={sale} details />
             {/* Description */}
             {sale.description && (
               <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm">
@@ -418,7 +421,7 @@ export default function SalePage() {
                   {relatedSales.map(s => (
                     <Link key={s.id} to={buildSaleUrl(s)}
                       className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-700 hover:bg-[#14B8FF]/5 transition-colors group">
-                      {s.photos?.[0] ? (
+                      {!s.is_imported && s.photos?.[0] ? (
                         <img src={s.photos[0]} alt="" className="w-12 h-12 rounded-lg object-cover flex-shrink-0" />
                       ) : (
                         <div className="w-12 h-12 rounded-lg bg-gray-200 dark:bg-gray-600 flex items-center justify-center flex-shrink-0">

@@ -1,3 +1,4 @@
+import ListingSource from '@/components/sales/ListingSource';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -406,7 +407,7 @@ export default function Calendar() {
                 <Marker key={sale.id} position={[sale.latitude, sale.longitude]}>
                   <Popup>
                     <div className="text-sm">
-                      <p className="font-semibold">{sale.title}</p>
+                      <p className="font-semibold">{sale.title} <ListingSource sale={sale} /></p>
                       <p className="text-gray-500">{sale.date}</p>
                     </div>
                   </Popup>
@@ -449,7 +450,7 @@ export default function Calendar() {
                   >
                     <div className="flex items-start justify-between mb-3">
                       <h3 className="font-semibold text-[#2E3A59] dark:text-white">
-                        {sale.title}
+                        {sale.title} <ListingSource sale={sale} />
                       </h3>
                       <div className="flex items-center gap-2">
                         {isFavorited(sale.id) && (
@@ -510,7 +511,7 @@ export default function Calendar() {
                 >
                   <div className="flex items-start justify-between mb-2">
                     <p className="font-semibold text-[#2E3A59] dark:text-white text-sm">
-                      {sale.title}
+                      {sale.title} <ListingSource sale={sale} />
                     </p>
                     <span className={`px-2 py-0.5 rounded text-xs font-medium ${
                       sale.status === 'approved' 
@@ -560,7 +561,7 @@ export default function Calendar() {
                   >
                     <div className="flex items-start justify-between mb-2">
                       <p className="font-semibold text-[#2E3A59] dark:text-white text-sm">
-                        {sale.title}
+                        {sale.title} <ListingSource sale={sale} />
                       </p>
                       <div className="flex items-center gap-1">
                         {isFavorited(sale.id) && (

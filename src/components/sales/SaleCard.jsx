@@ -1,3 +1,5 @@
+import ListingSource from '@/components/sales/ListingSource';
+import ListingCover from '@/components/sales/ListingCover';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -34,14 +36,14 @@ export default function SaleCard({ sale, isFavorite, onToggleFavorite, distance,
       {/* Image */}
       <Link to={createPageUrl('YardSaleDetails') + `?id=${sale.id}`}>
       <div className="relative h-40 bg-gradient-to-br from-[#FF6F61]/10 to-[#F5A623]/10">
-        <img
+        {sale.is_imported || !sale.photos?.length ? <ListingCover sale={sale} /> : (        <img
           src={salePhotos(sale)[0]}
           alt={sale.title}
           className={`w-full h-full object-cover ${isPast ? 'grayscale' : ''}`}
           loading="lazy"
           width={400}
           height={300}
-        />
+        />)}
         
         {/* Past Sale Badge or Category */}
         {isPast ? (
@@ -81,12 +83,12 @@ export default function SaleCard({ sale, isFavorite, onToggleFavorite, distance,
         ) : null}
 
         {/* Verification Badge */}
-        {sale.verification_status === 'super_verified' && (
+        {!sale.is_imported && sale.verification_status === 'super_verified' && (
           <span className="absolute top-3 right-10 px-2 py-0.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-xs font-bold rounded-full flex items-center gap-1 shadow-md">
             <ShieldCheck className="w-3 h-3" /> Super Verified
           </span>
         )}
-        {sale.verification_status === 'verified' && (
+        {!sale.is_imported && sale.verification_status === 'verified' && (
           <span className="absolute top-3 right-10 px-2 py-0.5 bg-gradient-to-r from-[#14B8FF] to-[#0da3e6] text-white text-xs font-bold rounded-full flex items-center gap-1 shadow-md">
             <ShieldCheck className="w-3 h-3" /> Verified
           </span>
@@ -119,7 +121,8 @@ export default function SaleCard({ sale, isFavorite, onToggleFavorite, distance,
             >
               {sale.title}
             </h3>
-            {seller && <TrustBadges seller={seller} size="small" />}
+            <ListingSource sale={sale} />
+            {!sale.is_imported && seller && <TrustBadges seller={seller} size="small" />}
           </div>
           
           <div className="space-y-1.5 mb-2">
@@ -132,7 +135,7 @@ export default function SaleCard({ sale, isFavorite, onToggleFavorite, distance,
             <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
               <Clock className="w-3.5 h-3.5 text-[#F5A623]" />
               <span className="text-sm">
-                {sale.start_time || '8 AM'} - {sale.end_time || '2 PM'}
+                {[sale.start_time, sale.end_time].filter(t => typeof t === 'string' && /\d/.test(t)).join(' – ') || 'Confirm hours'}
               </span>
             </div>
             <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">

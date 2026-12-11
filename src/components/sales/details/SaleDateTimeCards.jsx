@@ -23,7 +23,7 @@ export default function SaleDateTimeCards({ sale, t }) {
         <div>
           <p className="text-xs text-muted-foreground">{t('time')}</p>
           <p className="font-semibold text-foreground">
-            {sale.start_time || '8:00 AM'} - {sale.end_time || '2:00 PM'}
+            {[sale.start_time, sale.end_time].filter(t => typeof t === 'string' && /\d/.test(t)).join(' – ') || 'Confirm hours'}
           </p>
         </div>
       </div>

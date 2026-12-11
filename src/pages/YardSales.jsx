@@ -377,7 +377,7 @@ export default function YardSales() {
 
   const structuredData = {
     "@context": "https://schema.org",
-    "@graph": filteredSales.slice(0, 10).filter((sale) => sale.date).map((sale) => {
+    "@graph": filteredSales.filter((sale) => !sale.is_imported && sale.date).slice(0, 10).map((sale) => {
       const primaryImage = sale.photos?.[0] || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6963ddb3a6f317a7cba3c5d6/5937bd15f_s-2426613-s9fq3f3gayb673oi-t.jpg";
       const eventStatus = sale.isPast ?
       "https://schema.org/EventCompleted" :

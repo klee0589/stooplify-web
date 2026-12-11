@@ -1,3 +1,4 @@
+import ListingSource from '@/components/sales/ListingSource';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
@@ -20,7 +21,7 @@ function getDistanceMiles(lat1, lng1, lat2, lng2) {
 }
 
 export default function FreeItemCard({ item, userLocation }) {
-  const photo = item.photos?.[0];
+  const photo = !item.is_imported && item.photos?.[0];
   const distance = userLocation && item.latitude && item.longitude
     ? getDistanceMiles(userLocation.lat, userLocation.lng, item.latitude, item.longitude)
     : null;
@@ -61,6 +62,7 @@ export default function FreeItemCard({ item, userLocation }) {
           <h3 className="font-semibold text-[#2E3A59] dark:text-white mb-2 line-clamp-2 leading-snug" style={{ fontFamily: 'Poppins, sans-serif' }}>
             {item.title}
           </h3>
+          <ListingSource sale={item} />
 
           <div className="space-y-1.5 text-sm text-gray-500 dark:text-gray-400">
             <div className="flex items-center gap-1.5">
