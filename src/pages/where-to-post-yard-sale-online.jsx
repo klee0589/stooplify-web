@@ -154,7 +154,7 @@ export default function WhereToPostYardSaleOnline() {
           <div className="space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed text-lg mt-10">
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white" style={{ fontFamily: 'Poppins, sans-serif' }}>Our Recommendation: Post on All of Them</h2>
             <p>For maximum reach, post your sale on <strong>at least 3 platforms</strong>: Stooplify for map-based NYC buyer discovery, your local Facebook group for community reach, and Nextdoor for immediate neighbors. This takes about 15 minutes and can meaningfully increase foot traffic.</p>
-            <p>Also: create a printed flyer with your sale address and a QR code linking to your Stooplify listing. Post it on nearby lampposts and building bulletin boards the day before your sale.</p>
+            <p>Also: create a printed flyer with your sale address and a QR code linking to your Stooplify listing. Ask a local shop or building manager about using a private noticeboard. Keep flyers off public poles and trees.</p>
 
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>What to Include in Your Listing</h2>
             <ul className="list-disc pl-6 space-y-2 text-base">

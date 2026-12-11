@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Home, ChevronRight } from 'lucide-react';
 import { useTranslation } from './translations';
 import { base44 } from '@/api/base44Client';
+import PricePlanner from '@/components/planner/PricePlanner';
 import WeekendAlertSignup from './WeekendAlertSignup';
 
 export function useGuideLanguage() {
@@ -68,7 +69,7 @@ export const guideContent = {
         },
         {
           type: 'list',
-          items: ['Handwritten signs on lamp posts', 'Word of mouth with neighbors', 'Posting in Facebook groups']
+          items: ['Private bulletin boards with permission', 'Word of mouth with neighbors', 'Posting in Facebook groups']
         },
         {
           type: 'text',
@@ -163,92 +164,132 @@ export const guideContent = {
       ctaUrl: '/add-yard-sale'
     },
     permit: {
-      breadcrumb: 'NYC Permits',
-      title: 'Do You Need a Permit for a Yard Sale in New York?',
-      sections: [
+      "breadcrumb": "NYC sale rules",
+      "title": "Can I hold a stoop sale in NYC?",
+      "sections": [
         {
-          type: 'text',
-          content: 'This is a common question — and the answer depends on how you run your sale.'
+          "type": "text",
+          "content": "Start by figuring out where your table and your customers will stand. NYC311 lists garage sales on private property among the exceptions to the General Vendor License. It also lists garage sales as exempt from the Secondhand Dealer General License. Those are two specific licensing exceptions. Your exact location still matters."
         },
         {
-          type: 'heading',
-          content: 'The Short Answer'
+          "type": "heading",
+          "content": "Which space are you using?"
         },
         {
-          type: 'text',
-          content: 'Most small, casual yard sales do not require a permit if:'
+          "type": "text",
+          "content": "A private yard or driveway. Confirm the space belongs to the property and that you have permission to use it. Keep tables, clothing racks and the line of shoppers inside that space. A garage sale in your driveway is the clearest example of the city’s private-property exception."
         },
         {
-          type: 'list',
-          items: [`You're not blocking sidewalks`, `You're not creating noise issues`, `You're selling personal items`]
+          "type": "text",
+          "content": "A shared stoop or courtyard. Ask the owner, co-op or building manager where a table is allowed. Get a clear answer on the hours, entry clearance and pickup arrangements. The bottom step of a stoop is an unreliable way to tell where public space begins."
         },
         {
-          type: 'heading',
-          content: 'Things to Avoid'
+          "type": "text",
+          "content": "A public sidewalk or street. Before setting up, ask 311 about requirements for that exact location and what you plan to sell. Leaving room to walk does not make a sidewalk private. If the answer is unclear, move the sale onto private space you can use."
         },
         {
-          type: 'list',
-          items: ['Blocking pedestrian traffic', 'Using amplified music', 'Turning it into a recurring business']
+          "type": "heading",
+          "content": "A question to ask before posting your address"
         },
         {
-          type: 'text',
-          content: `If you're unsure, keeping your sale simple and low-key is the safest approach.`
+          "type": "text",
+          "content": "“I’m selling my own used books and chairs for one Saturday. My table would go inside the front gate, but shoppers might stand on the sidewalk. How do I confirm the property boundary, and which rules apply here?” Replace the details with your actual plan. A recurring resale business can raise different licensing questions."
         },
         {
-          type: 'heading',
-          content: 'Safer Option'
+          "type": "heading",
+          "content": "Planning a block sale with neighbors?"
         },
         {
-          type: 'text',
-          content: 'Listing your sale online lets people find you without creating crowds or clutter.'
+          "type": "text",
+          "content": "Compare two layouts. Each family can use its own permitted private space, or the organizers may want a street closure and shared booths. For the second layout, check the event permit process with the organizer and the Street Activity Permit Office. Ask separately about requirements for individual sellers."
         },
         {
-          type: 'text',
-          content: 'Stooplify helps keep things local, calm, and community-friendly.'
+          "type": "text",
+          "content": "For signs, ask about a shop window or a private noticeboard. Keep flyers off trees, utility poles, streetlights and bus shelters."
+        },
+        {
+          "type": "heading",
+          "content": "NYC311 sources checked December 11, 2026"
+        },
+        {
+          "type": "link",
+          "content": "General Vendor License and private-property exceptions",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-01833"
+        },
+        {
+          "type": "link",
+          "content": "Secondhand Dealer General License exemptions",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-01863"
+        },
+        {
+          "type": "link",
+          "content": "Block parties, street fairs and event permits",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-01261"
+        },
+        {
+          "type": "link",
+          "content": "Rules for posters on public property",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-02140"
         }
       ],
-      cta: '👉 View yard sales happening this weekend',
-      ctaUrl: '/yard-sales'
+      "cta": "Plan your prices",
+      "ctaUrl": "/guides-pricing-yard-sale-items"
     },
     pricing: {
-      breadcrumb: 'Pricing Tips',
-      title: 'How to Price Items for a Yard Sale',
-      sections: [
+      "breadcrumb": "Price planner",
+      "title": "Yard sale price calculator and printable price cards",
+      "sections": [
         {
-          type: 'text',
-          content: `Pricing doesn't have to be stressful.`
+          "type": "text",
+          "content": "Choose a price you can explain to a buyer, then write down the lowest offer you would accept. Use the calculator to see how much room you have to negotiate. The sample prices are examples, not estimates of market value."
         },
         {
-          type: 'heading',
-          content: 'Simple Pricing Rules'
+          "type": "planner"
         },
         {
-          type: 'list',
-          items: ['Most items: 25–30% of retail price', 'Clothes: $1–$5', 'Books: $1–$2', 'Small furniture: price to move, not to store']
+          "type": "heading",
+          "content": "Would you take $25 for everything?"
         },
         {
-          type: 'heading',
-          content: 'Pro Tips'
+          "type": "text",
+          "content": "In the example, eight books at $2 and a lamp at $20 add up to $36. With a minimum of $1 per book and $14 for the lamp, your floor is $22. A $25 offer clears it by $3. If the lamp has a second interested buyer at $20, you could counter with $10 for the books alone and hold the lamp."
         },
         {
-          type: 'list',
-          items: ['Round prices make cash easier', `Expect negotiation — it's part of the fun`, 'Lower prices later in the day']
+          "type": "heading",
+          "content": "Pick a starting price by item"
         },
         {
-          type: 'text',
-          content: 'Photos on your Stooplify listing help buyers decide before they arrive, saving everyone time.'
+          "type": "text",
+          "content": "Books and records. Sort ordinary copies by format and condition so you can use a single sign. Pull signed books and unusual pressings aside. Match the edition, condition and sold price before grouping them with the rest."
         },
         {
-          type: 'heading',
-          content: 'When Items Aren\'t Selling: Go Free'
+          "type": "text",
+          "content": "Furniture. Measure the widest point, photograph damage and write down what comes apart. If carrying a dresser down three flights is the biggest obstacle, decide whether a same-day pickup is worth a lower offer."
         },
         {
-          type: 'text',
-          content: 'If items aren\'t selling at your price, don\'t wait — mark them FREE to attract quick pickups. Free items on Stooplify get claimed fast, especially furniture, books, and baby gear. This is especially useful at the end of the day when you want to clear out. Post a Freebie listing and let neighbors grab what\'s left.'
+          "type": "text",
+          "content": "Household goods. Compare a few completed sales for the same model in similar condition. An asking price alone tells you little about what sold. Note missing parts directly on your tag."
+        },
+        {
+          "type": "link",
+          "content": "Check product recalls with the U.S. Consumer Product Safety Commission",
+          "href": "https://www.cpsc.gov/Recalls"
+        },
+        {
+          "type": "text",
+          "content": "Look up the brand and model before putting goods on the table, especially kids’ gear. If you find a matching recall, set the item aside and follow the recall instructions. Keep it out of the giveaway pile too."
+        },
+        {
+          "type": "heading",
+          "content": "Decide what happens at closing"
+        },
+        {
+          "type": "text",
+          "content": "Pick a last hour for bundles. A “three for $5” offer on $2 books gives a buyer $1 off and still clears a $1 minimum per book. Keep a separate box for things you would rather bring home, donate or offer for free."
         }
       ],
-      cta: '👉 List your yard sale with photos',
-      ctaUrl: '/add-yard-sale'
+      "cta": "List your sale",
+      "ctaUrl": "/add-yard-sale"
     },
     seniors: {
       breadcrumb: 'For Seniors',
@@ -346,7 +387,7 @@ export const guideContent = {
         },
         {
           type: 'list',
-          items: ['Letreros escritos a mano en postes', 'Boca a boca con vecinos', 'Publicaciones en grupos de Facebook']
+          items: ['Anuncios en carteleras privadas con permiso', 'Boca a boca con vecinos', 'Publicaciones en grupos de Facebook']
         },
         {
           type: 'text',
@@ -441,84 +482,96 @@ export const guideContent = {
       ctaUrl: '/add-yard-sale'
     },
     permit: {
-      breadcrumb: 'Permisos NYC',
-      title: '¿Necesitas un Permiso para una Venta de Garaje en Nueva York?',
-      sections: [
+      "breadcrumb": "Normas de NYC",
+      "title": "¿Puedo hacer una venta en la entrada de mi casa en NYC?",
+      "sections": [
         {
-          type: 'text',
-          content: 'Esta es una pregunta común — y la respuesta depende de cómo organices tu venta.'
+          "type": "text",
+          "content": "NYC311 incluye las ventas de garaje en propiedad privada entre las excepciones a la licencia general de vendedor. También exime a las ventas de garaje de la licencia general de comerciante de segunda mano. Estas excepciones tienen límites."
         },
         {
-          type: 'heading',
-          content: 'La Respuesta Corta'
+          "type": "heading",
+          "content": "Antes de montar la mesa"
         },
         {
-          type: 'text',
-          content: 'La mayoría de las ventas de garaje pequeñas y casuales no requieren un permiso si:'
+          "type": "text",
+          "content": "En un patio o una entrada privada, confirma los límites y pide permiso. En una escalera o un patio compartido, consulta al administrador del edificio. Deja libre la entrada y acuerda los horarios de recogida."
         },
         {
-          type: 'list',
-          items: ['No estás bloqueando las aceras', 'No estás creando problemas de ruido', 'Estás vendiendo artículos personales']
+          "type": "text",
+          "content": "Si quieres usar la acera o la calle, llama al 311 y explica la dirección, qué venderás y dónde estarán los compradores. Dejar espacio para caminar no convierte la acera en propiedad privada. Si la venta forma parte de una fiesta de la cuadra, consulta al organizador sobre los permisos del evento y los requisitos para vendedores."
         },
         {
-          type: 'heading',
-          content: 'Cosas a Evitar'
+          "type": "text",
+          "content": "Pide permiso para colocar un aviso en el escaparate de una tienda o en una cartelera privada. Evita los postes, los árboles y las paradas de autobús."
         },
         {
-          type: 'list',
-          items: ['Bloquear el tráfico peatonal', 'Usar música amplificada', 'Convertirlo en un negocio recurrente']
+          "type": "heading",
+          "content": "Fuentes de NYC311 consultadas el 11 de diciembre de 2026"
         },
         {
-          type: 'text',
-          content: 'Si no estás seguro, mantener tu venta simple y discreta es el enfoque más seguro.'
+          "type": "link",
+          "content": "Licencia general de vendedor",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-01833"
         },
         {
-          type: 'heading',
-          content: 'Opción Más Segura'
+          "type": "link",
+          "content": "Licencia de comerciante de segunda mano",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-01863"
         },
         {
-          type: 'text',
-          content: 'Listar tu venta en línea permite que la gente te encuentre sin crear multitudes o desorden.'
+          "type": "link",
+          "content": "Permisos para eventos",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-01261"
         },
         {
-          type: 'text',
-          content: 'Stooplify ayuda a mantener las cosas locales, tranquilas y amigables con la comunidad.'
+          "type": "link",
+          "content": "Carteles en la vía pública",
+          "href": "https://portal.311.nyc.gov/article/?kanumber=KA-02140"
         }
       ],
-      cta: '👉 Ver ventas de garaje este fin de semana',
-      ctaUrl: '/yard-sales'
+      "cta": "Planifica los precios",
+      "ctaUrl": "/guides-pricing-yard-sale-items"
     },
     pricing: {
-      breadcrumb: 'Consejos de Precios',
-      title: 'Cómo Poner Precios a los Artículos para una Venta de Garaje',
-      sections: [
+      "breadcrumb": "Calculadora de precios",
+      "title": "Calcula los precios e imprime carteles para tu venta",
+      "sections": [
         {
-          type: 'text',
-          content: 'Poner precios no tiene que ser estresante.'
+          "type": "text",
+          "content": "Cambia el ejemplo e indica la cantidad (Qty), el precio por unidad (Ask) y el mínimo que aceptarías (Min). Los carteles impresos muestran solo el nombre y el precio de venta. Guarda los carteles antes de salir de la página."
         },
         {
-          type: 'heading',
-          content: 'Reglas Simples de Precios'
+          "type": "planner"
         },
         {
-          type: 'list',
-          items: ['La mayoría de los artículos: 25–30% del precio minorista', 'Ropa: $1–$5', 'Libros: $1–$2', 'Muebles pequeños: precio para mover, no para almacenar']
+          "type": "heading",
+          "content": "¿Aceptarías $25 por todo?"
         },
         {
-          type: 'heading',
-          content: 'Consejos Profesionales'
+          "type": "text",
+          "content": "Ocho libros a $2 más una lámpara de $20 suman $36. Si aceptas $1 por libro y $14 por la lámpara, el mínimo es $22. Una oferta de $25 supera ese mínimo por $3. Estas cifras son un ejemplo."
         },
         {
-          type: 'list',
-          items: ['Los precios redondeados facilitan el efectivo', 'Espera negociación — es parte de la diversión', 'Baja los precios más tarde en el día']
+          "type": "heading",
+          "content": "Antes de vender"
         },
         {
-          type: 'text',
-          content: 'Las fotos en tu listado de Stooplify ayudan a los compradores a decidir antes de llegar, ahorrando tiempo a todos.'
+          "type": "text",
+          "content": "Compara ventas completadas de artículos similares. Indica piezas faltantes y daños. Mide los muebles y pregunta si el comprador podrá transportarlos."
+        },
+        {
+          "type": "link",
+          "content": "Consulta los productos retirados por la CPSC",
+          "href": "https://www.cpsc.gov/Recalls"
+        },
+        {
+          "type": "text",
+          "content": "Busca la marca y el modelo. Si hay un retiro del mercado, aparta el producto, evita venderlo o regalarlo y sigue las instrucciones oficiales."
         }
       ],
-      cta: '👉 Lista tu venta de garaje con fotos',
-      ctaUrl: '/add-yard-sale'
+      "cta": "Publica tu venta",
+      "ctaUrl": "/add-yard-sale"
     },
     seniors: {
       breadcrumb: 'Para Adultos Mayores',
@@ -611,7 +664,7 @@ export function GuideContent({ guide, image }) {
         className="w-full h-64 object-cover"
       />
       
-      <div className="p-8 md:p-12">
+      <div className="p-4 sm:p-8 md:p-12">
         <GuideBreadcrumbs language={language} currentPage={content.breadcrumb} />
 
         <h1 className="text-3xl md:text-4xl font-bold text-[#2E3A59] mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
@@ -620,6 +673,8 @@ export function GuideContent({ guide, image }) {
 
         <div className="prose prose-lg max-w-none">
           {content.sections.map((section, index) => {
+            if (section.type === "planner") return <PricePlanner key={index} />;
+            if (section.type === "link") return <p key={index} className="my-3"><a className="font-semibold text-sky-800 underline underline-offset-4" href={section.href}>{section.content} ↗</a></p>;
             if (section.type === 'text') {
               return <p key={index} className="text-gray-700 leading-relaxed mb-6">{section.content}</p>;
             }
@@ -645,7 +700,7 @@ export function GuideContent({ guide, image }) {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="px-8 py-4 bg-[#FF6F61] text-white rounded-xl font-semibold shadow-lg whitespace-nowrap"
+                  className="px-8 py-4 bg-[#FF6F61] text-white rounded-xl font-semibold shadow-lg whitespace-normal"
                 >
                   {content.cta}
                 </motion.button>
@@ -657,9 +712,9 @@ export function GuideContent({ guide, image }) {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="px-8 py-4 bg-[#14B8FF] text-white rounded-xl font-semibold shadow-lg whitespace-nowrap"
+                  className="px-8 py-4 bg-[#14B8FF] text-white rounded-xl font-semibold shadow-lg whitespace-normal"
                 >
-                  🗺️ Browse This Weekend's Sales
+                  {language === "es" ? "Ver ventas" : "Browse sales"}
                 </motion.button>
               </Link>
             </div>

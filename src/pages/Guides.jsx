@@ -47,7 +47,7 @@ const sellerGuides = [
   {
     id: 'pricing',
     title: 'How to Price Items for a Yard Sale',
-    description: 'Simple pricing rules to help your items sell',
+    description: 'Calculate your totals and print price cards',
     icon: DollarSign,
     color: 'bg-yellow-100 text-yellow-600',
     url: '/guides-pricing-yard-sale-items'
@@ -89,8 +89,8 @@ const getSellerFeatures = (language) => {
       color: 'bg-green-100 text-green-600',
       title: isEs ? 'Imprime un Volante' : 'Print a Flyer',
       description: isEs
-        ? 'En la página de detalles de tu venta, toca "Imprimir Volante" para generar un hermoso PDF con tu información, fotos y un código QR. Imprímelo y cuélgalo cerca de tu cuadra.'
-        : 'On your sale\'s detail page, tap "Print Flyer" to generate a beautiful PDF flyer with your sale info, photos, and a QR code. Print it and hang it up near your block to drive local foot traffic.',
+        ? 'En la página de detalles de tu venta, toca "Imprimir Volante" para generar un hermoso PDF con tu información, fotos y un código QR. Pide permiso para colocarlo en una cartelera privada.'
+        : 'On your sale\'s detail page, tap "Print Flyer" to generate a beautiful PDF flyer with your sale info, photos, and a QR code. Ask a local shop or building manager for permission to display it on a private noticeboard.',
     },
     {
       icon: QrCode,
