@@ -3,6 +3,26 @@ import { Search, X, Loader2, MapPin } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { Input } from '@/components/ui/input';
 
+// Popular places people search for most often.
+const POPULAR = [
+  { label: 'New York, NY', q: 'New York, NY' },
+  { label: 'Brooklyn, NY', q: 'Brooklyn, NY' },
+  { label: 'Los Angeles, CA', q: 'Los Angeles, CA' },
+  { label: 'Chicago, IL', q: 'Chicago, IL' },
+  { label: 'Houston, TX', q: 'Houston, TX' },
+  { label: 'Dallas, TX', q: 'Dallas, TX' },
+  { label: 'Austin, TX', q: 'Austin, TX' },
+  { label: 'Phoenix, AZ', q: 'Phoenix, AZ' },
+  { label: 'Philadelphia, PA', q: 'Philadelphia, PA' },
+  { label: 'Miami, FL', q: 'Miami, FL' },
+  { label: 'Atlanta, GA', q: 'Atlanta, GA' },
+  { label: 'Seattle, WA', q: 'Seattle, WA' },
+  { label: 'Denver, CO', q: 'Denver, CO' },
+  { label: 'Boston, MA', q: 'Boston, MA' },
+  { label: 'San Diego, CA', q: 'San Diego, CA' },
+  { label: 'Nashville, TN', q: 'Nashville, TN' }
+];
+
 // Search any US city, state or ZIP and recenter the map there.
 export default function LocationSearch({ location, onSelect, language = 'en' }) {
   const [query, setQuery] = useState('');
@@ -14,7 +34,11 @@ export default function LocationSearch({ location, onSelect, language = 'en' }) 
 
   const runSearch = async (e) => {
     e?.preventDefault();
-    const q = query.trim();
+    await search(query);
+  };
+
+  const search = async (term) => {
+    const q = (term || '').trim();
     if (q.length < 2) return;
 
     setLoading(true);
@@ -70,6 +94,22 @@ export default function LocationSearch({ location, onSelect, language = 'en' }) 
           {es ? 'Buscar' : 'Search'}
         </button>
       </form>
+
+      <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-0.5">
+        {POPULAR.map((p) => (
+          <button
+            key={p.q}
+            type="button"
+            onClick={() => {
+              setResults([]);
+              search(p.q);
+            }}
+            className="no-min-tap shrink-0 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 hover:border-[#FF6F61] hover:text-[#FF6F61] transition-colors"
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
 
       {results.length > 0 && (
         <div className="rounded-xl border border-gray-200 bg-white dark:bg-gray-800 shadow-lg overflow-hidden">
