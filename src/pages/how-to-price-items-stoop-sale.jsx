@@ -129,7 +129,7 @@ export default function HowToPriceItemsStoopSale() {
           {/* CTA to list */}
           <div className="mt-10 p-6 bg-blue-50 dark:bg-gray-800 rounded-2xl border border-blue-100 dark:border-gray-700">
             <h3 className="font-bold text-[#2E3A59] dark:text-white mb-2 text-lg" style={{ fontFamily: 'Poppins, sans-serif' }}>📢 Ready to Host Your Stoop Sale?</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">Post your stoop sale on Stooplify for free and reach thousands of local buyers in your neighborhood.</p>
+            <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">Post your stoop sale on Stooplify for free and reach local buyers in your neighborhood.</p>
             <Link to="/add-yard-sale" className="inline-block px-5 py-2.5 bg-[#14B8FF] text-white rounded-xl font-semibold text-sm hover:bg-[#0da3e6] transition-colors">
               List Your Sale Free →
             </Link>

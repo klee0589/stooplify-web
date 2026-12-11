@@ -8,7 +8,7 @@ const config = {
   metaDescription: 'Find garage sales, stoop sales, and yard sales happening in NYC today. Browse live listings across Brooklyn, Queens, Manhattan, the Bronx, and Staten Island on Stooplify.',
   keywords: 'garage sales NYC, NYC garage sale, garage sales New York City, NYC yard sales, stoop sales NYC, New York garage sales today',
   h1: 'Garage Sales in NYC — Live Map',
-  intro: 'Browse hundreds of garage sales, stoop sales, and yard sales happening across all five NYC boroughs. Find furniture, vintage clothing, electronics, antiques, and more.',
+  intro: 'Compare upcoming sales by borough and date. Before traveling, check whether an event is open for walk-ins, takes bids online or requires a pickup appointment.',
   canonicalUrl: 'https://stooplify.com/garage-sales-nyc',
   neighborhoods: ['Williamsburg', 'Park Slope', 'Bushwick', 'Astoria', 'Harlem', 'Bed-Stuy', 'Crown Heights', 'Upper West Side', 'Jackson Heights', 'Greenpoint', 'Riverdale', 'Bronx', 'Staten Island'],
   relatedCities: [

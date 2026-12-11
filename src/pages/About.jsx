@@ -43,7 +43,7 @@ export default function About() {
               Stooplify was founded by Daniel, a lifelong New Yorker who grew up in Queens and Brooklyn and has always loved the thrill of finding a great deal at a local stoop sale. The idea came from a simple frustration: amazing neighborhood sales were invisible unless you happened to walk past at exactly the right moment. Great items were being missed. Buyers couldn't plan their routes. Sellers couldn't reach the buyers actively looking for what they were selling.
             </p>
             <p>
-              Daniel built Stooplify to solve that problem — to make local sales visible, searchable, and accessible to everyone. Since launching, Stooplify has helped thousands of NYC and NJ residents host their own sales, find incredible deals, and connect with their neighbors in a meaningful way.
+              Stooplify makes sales searchable by place and date. Sellers can use the <Link className="underline" to="/guides-pricing-yard-sale-items">price calculator</Link> to plan a table and print tags. Shoppers can <Link className="underline" to="/free-stuff-nyc">compare the cost of a free pickup</Link> with buying nearby.
             </p>
 
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>For Buyers: Find Sales Near You</h2>
@@ -68,7 +68,7 @@ export default function About() {
               <li><strong>Free Listings</strong> — Your first listing is 100% free. No credit card required. List your date, location, categories, and a description and go live immediately.</li>
               <li><strong>Photo Upload</strong> — Upload photos of your items to attract more buyers. Listings with photos get significantly more views than text-only listings.</li>
               <li><strong>AI Description Generator</strong> — Our built-in AI can write a compelling sale description for you based on photos of your items — saving you time and attracting better buyers.</li>
-              <li><strong>Printable Flyer</strong> — Generate a printable flyer with a QR code that you can post around your neighborhood to drive foot traffic.</li>
+              <li><strong>Printable Flyer</strong> — Generate a printable flyer with a QR code for private noticeboards where you have permission.</li>
               <li><strong>Seller Analytics</strong> — Track how many people viewed your listing, favorited it, and marked themselves as attending — so you know what kind of turnout to expect.</li>
               <li><strong>QR Code Check-Ins</strong> — Buyers can scan a QR code at your sale to verify they attended, building your seller reputation over time.</li>
               <li><strong>Featured Listings</strong> — Upgrade to a paid listing for extra visibility on the homepage and at the top of search results.</li>
@@ -76,7 +76,7 @@ export default function About() {
 
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>Where We Operate</h2>
             <p>
-              Stooplify currently serves the following areas, with more being added regularly:
+              The map includes US listings wherever we have data. Our neighborhood guides focus on New York City and nearby New Jersey communities, including the following areas.
             </p>
             <ul className="space-y-1 list-disc pl-5 columns-2">
               <li>Brooklyn, NY</li>
@@ -93,15 +93,16 @@ export default function About() {
               <li>Phillipsburg, NJ</li>
             </ul>
             <p>
-              We're expanding! If you'd like to see Stooplify in your city, <a href="/contact" className="text-[#14B8FF] hover:underline">reach out and let us know</a>.
+              Coverage varies by date and location. A blank map means we have no matching listings.
             </p>
 
-            <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>Trust & Safety</h2>
+            <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>Where listings come from</h2>
             <p>
-              We care deeply about making Stooplify a safe and trustworthy community. All listings are reviewed before they go live. We have a robust reporting system so the community can flag suspicious or inaccurate listings. Our <strong>Verified Seller</strong> badges are earned through real check-ins at actual sales, not just profile creation.
+              Neighbors can post directly. We also import listings from outside directories, including EstateSales.net, Yard Sale Treasure Map and SILive. An imported listing is a lead. Check the original source for changes, sale format, address and pickup hours before traveling. Some events involve online bidding or appointments.
             </p>
             <p>
-              We strongly encourage buyers to meet sellers in public, visible locations and to bring a friend when visiting a new address. Read our full <Link to="/Legal#safety" className="text-[#14B8FF] hover:underline">Safety Guidelines</Link> for tips on staying safe at sales.
+              Our homepage highlights upcoming listings. Paid featured placements can appear first. The other selections consider photos, views and listing history. Listings can expire after seven days. If you spot a cancellation, a duplicate, an incorrect attribution or a photo you own, use Report on the listing or <Link className="underline" to="/contact">send us the listing link and correction</Link>.</p>
+            <p>We strongly encourage buyers to meet sellers in public, visible locations and to bring a friend when visiting a new address. Read our full <Link to="/Legal#safety" className="text-[#14B8FF] hover:underline">Safety Guidelines</Link> for tips on staying safe at sales.
             </p>
 
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>Contact Us</h2>

@@ -78,7 +78,7 @@ export default function BlogSlug() {
     queryKey: ['blogPost', slug],
     queryFn: async () => {
       const posts = await base44.entities.BlogPost.filter({ slug, status: 'published' });
-      if (posts.length === 0) throw new Error('Post not found');
+      if (posts.length === 0) return null;
       return posts[0];
     },
     enabled: !!slug
@@ -101,7 +101,7 @@ export default function BlogSlug() {
   // otherwise search engines keep thin/duplicate URLs indexed.
   useEffect(() => {
     if (isLoading || !slug || post) return;
-    if (!error && !post) return;
+    if (error) return;
     const meta = document.createElement('meta');
     meta.name = 'prerender-status-code';
     meta.content = '404';
@@ -360,7 +360,7 @@ export default function BlogSlug() {
         <div className="my-10 p-6 bg-[#2E3A59] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <p className="font-bold text-white mb-1" style={{ fontFamily: 'Poppins, sans-serif' }}>Ready to find a stoop sale near you?</p>
-            <p className="text-sm text-white/80">Hundreds of local sales listed every weekend in Brooklyn, Queens & beyond.</p>
+            <p className="text-sm text-white/80">Check the dates and locations on the map, or add your own sale.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 shrink-0">
             <a href="/yard-sales" className="px-5 py-2.5 bg-[#FF6F61] text-white rounded-xl font-semibold text-sm hover:bg-[#e85d50] transition-colors text-center whitespace-nowrap">Browse Sales →</a>

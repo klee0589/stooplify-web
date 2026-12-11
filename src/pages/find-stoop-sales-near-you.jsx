@@ -139,7 +139,7 @@ export default function FindStoopSalesNearYou() {
             <p>Most sellers are friendly and open to conversation. If you're not sure about a price, just ask. A polite offer is almost always welcome. Read our guide on <Link to="/what-is-a-stoop-sale" className="text-[#14B8FF] hover:underline">what a stoop sale is</Link> to learn more about the culture.</p>
 
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>Hosting Your Own Stoop Sale?</h2>
-            <p>If you're thinking about hosting, <Link to="/add-yard-sale" className="text-[#14B8FF] hover:underline font-semibold">list your stoop sale on Stooplify for free</Link>. Your first listing is completely free and reaches thousands of local buyers actively searching for sales in your neighborhood.</p>
+            <p>If you're thinking about hosting, <Link to="/add-yard-sale" className="text-[#14B8FF] hover:underline font-semibold">list your stoop sale on Stooplify for free</Link>. Your first listing is completely free and reaches local buyers actively searching for sales in your neighborhood.</p>
           </div>
 
           {/* FAQ */}

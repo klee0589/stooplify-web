@@ -24,7 +24,7 @@ export const ROUTE_META = {
   },
   '/add-yard-sale': {
     title: 'List Your Yard Sale or Stoop Sale for Free | Stooplify',
-    description: 'List your yard sale, stoop sale, or garage sale in minutes. Reach thousands of local buyers in NYC. First listing is always free.',
+    description: 'List your yard sale, stoop sale, or garage sale in minutes. Reach local buyers in NYC. First listing is always free.',
     keywords: 'list yard sale, post garage sale, stoop sale listing, free yard sale listing',
     robots: 'index, follow',
     type: 'website',

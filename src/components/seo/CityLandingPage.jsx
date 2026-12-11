@@ -320,7 +320,7 @@ export default function CityLandingPage({ config }) {
           <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
             Ready to sell in {city}?
           </h3>
-          <p className="text-white/90 mb-6">List your sale for free and reach thousands of local buyers</p>
+          <p className="text-white/90 mb-6">List your sale for free and reach local buyers</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button onClick={() => navigate(createPageUrl('AddYardSale'))} className="px-8 py-3 bg-white text-[#1a2842] rounded-xl font-semibold hover:bg-gray-100 transition-colors">
               List Your Sale Free

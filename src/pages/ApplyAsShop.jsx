@@ -114,7 +114,7 @@ export default function ApplyAsShop() {
   const benefits = [
     { icon: Star, text: 'Featured placement on homepage' },
     { icon: TrendingUp, text: 'Unlimited weekly postings' },
-    { icon: Users, text: 'Reach thousands of local shoppers' },
+    { icon: Users, text: 'Reach local shoppers' },
     { icon: Zap, text: 'Priority support & analytics' },
   ];
 
@@ -190,7 +190,7 @@ export default function ApplyAsShop() {
     <div className="min-h-screen bg-[#F9F9F9] py-8">
       <SEO
         title="Apply as a Featured Shop on Stooplify | NYC Thrift Stores & Consignment"
-        description="Apply to list your thrift store, consignment shop, antique shop, or flea market as a featured shop on Stooplify. Reach thousands of local shoppers in NYC and beyond."
+        description="Apply to list your thrift store, consignment shop, antique shop, or flea market as a featured shop on Stooplify. Reach local shoppers in NYC and beyond."
         keywords="apply as featured shop stooplify, thrift store listing NYC, consignment shop advertising, antique shop listing, flea market listing, shop on stooplify"
         url="https://stooplify.com/ApplyAsShop"
       />
@@ -221,7 +221,7 @@ export default function ApplyAsShop() {
             Apply as a Featured Shop
           </h1>
           <p className="text-gray-600 mb-6">
-            Get your shop featured on Stooplify and reach thousands of local treasure hunters
+            Get your shop featured on Stooplify and reach local treasure hunters
           </p>
           
           {/* Benefits */}

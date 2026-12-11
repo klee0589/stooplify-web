@@ -200,7 +200,7 @@ export default function WhereToPostYardSaleOnline() {
           {/* CTA */}
           <div className="mt-12 p-8 bg-gradient-to-r from-[#FF6F61] to-[#F5A623] rounded-2xl text-white text-center">
             <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'Poppins, sans-serif' }}>Start With Stooplify — It's Free</h3>
-            <p className="mb-6 text-white/90">List your first stoop sale or yard sale on NYC's dedicated sale discovery platform. Reach thousands of local buyers for free.</p>
+            <p className="mb-6 text-white/90">List your first stoop sale or yard sale on NYC's dedicated sale discovery platform. Reach local buyers for free.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/add-yard-sale" className="px-6 py-3 bg-white text-[#FF6F61] rounded-xl font-semibold hover:bg-gray-100 transition-colors">Post Your Sale Free →</Link>
               <Link to="/yard-sales" className="px-6 py-3 bg-[#2E3A59] text-white rounded-xl font-semibold hover:bg-[#1a2842] transition-colors">Browse Sales Near Me</Link>

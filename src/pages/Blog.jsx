@@ -30,8 +30,8 @@ const blogTranslations = {
     page: 'Page',
     latest: 'Latest story',
     readNow: 'Read now',
-    trending: 'Trending now',
-    trendingSub: 'Most-read from Google search this month',
+    trending: 'From the archive',
+    trendingSub: 'More ideas for your next sale',
     allPosts: 'Fresh reads'
   },
   es: {

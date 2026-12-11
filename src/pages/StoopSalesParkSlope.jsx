@@ -104,7 +104,7 @@ export default function StoopSalesParkSlope() {
             </ul>
 
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>Hosting a Stoop Sale in Park Slope?</h2>
-            <p>List your Park Slope stoop sale for free on Stooplify and reach thousands of local buyers already searching for sales in your neighborhood. Your first listing is completely free.</p>
+            <p>List your Park Slope stoop sale for free on Stooplify and reach local buyers already searching for sales in your neighborhood. Your first listing is completely free.</p>
             <p>See our guides on <Link to="/guides-advertise-yard-sale" className="text-[#14B8FF] hover:underline">how to advertise your sale</Link> and <Link to="/guides-best-time-yard-sale" className="text-[#14B8FF] hover:underline">the best time to host</Link> for maximum foot traffic.</p>
           </div>
 

@@ -872,7 +872,7 @@ function LayoutContent({ children, currentPageName }) {
                 <ul className="space-y-2.5 text-sm text-muted-foreground">
                   <li><Link to={createPageUrl('guides-find-yard-sales')} className="hover:text-primary transition-colors">Finding Yard Sales</Link></li>
                   <li><Link to={createPageUrl('guides-advertise-yard-sale')} className="hover:text-primary transition-colors">How to Advertise a Sale</Link></li>
-                  <li><Link to={createPageUrl('guides-pricing-yard-sale-items')} className="hover:text-primary transition-colors">How to Price Items</Link></li>
+                  <li><Link to={createPageUrl('guides-pricing-yard-sale-items')} className="hover:text-primary transition-colors">Price calculator &amp; printable tags</Link></li>
                   <li><Link to={createPageUrl('guides-permit-requirements-nyc')} className="hover:text-primary transition-colors">Permit Requirements</Link></li>
                   <li><Link to={createPageUrl('guides-best-time-yard-sale')} className="hover:text-primary transition-colors">Best Days & Times</Link></li>
                   <li><Link to={createPageUrl('guides-seniors-yard-sales')} className="hover:text-primary transition-colors">Guide for Seniors</Link></li>
@@ -885,22 +885,10 @@ function LayoutContent({ children, currentPageName }) {
                   <li><Link to={createPageUrl('Legal') + '#privacy'} className="hover:text-primary transition-colors">{t('privacyPolicy')}</Link></li>
                   <li><Link to={createPageUrl('Legal') + '#disclaimer'} className="hover:text-primary transition-colors">Disclaimer</Link></li>
                   <li><Link to={createPageUrl('Legal') + '#safety'} className="hover:text-primary transition-colors">Safety</Link></li>
-                  <li><a href="mailto:klee0589@gmail.com" className="hover:text-primary transition-colors">Contact</a></li>
+                  <li><Link to="/contact" className="hover:text-primary transition-colors">Contact & corrections</Link></li>
                   <li><Link to="/about" className="hover:text-primary transition-colors">About</Link></li>
-                  <li><Link to="/contact" className="hover:text-primary transition-colors">Contact Page</Link></li>
                   <li><Link to="/site-map" className="hover:text-primary transition-colors">Site Map</Link></li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        window.googlefc = window.googlefc || {};
-                        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-                        window.googlefc.callbackQueue.push(() => window.googlefc.showRevocationMessage());
-                      }}
-                      className="no-min-tap text-left hover:text-primary transition-colors">
-                      Privacy & cookie settings
-                    </button>
-                  </li>
+                  <li><a className="hover:text-primary transition-colors" href="/legal#privacy">Advertising &amp; cookies</a></li>
                 </ul>
               </div>
             </div>

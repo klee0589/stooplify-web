@@ -90,7 +90,7 @@ export default function WhatIsAStoopSale() {
 
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-8" style={{ fontFamily: 'Poppins, sans-serif' }}>Want to Host Your Own Stoop Sale?</h2>
             <p>Read our step-by-step guide: <Link to="/how-to-host-a-stoop-sale" className="text-[#14B8FF] hover:underline">How to Host a Stoop Sale →</Link></p>
-            <p>Or jump right in and <Link to="/add-yard-sale" className="text-[#14B8FF] hover:underline font-semibold">list your stoop sale on Stooplify for free</Link> to reach thousands of local buyers.</p>
+            <p>Or jump right in and <Link to="/add-yard-sale" className="text-[#14B8FF] hover:underline font-semibold">list your stoop sale on Stooplify for free</Link> to reach local buyers.</p>
           </div>
 
           {/* City Links */}
@@ -145,7 +145,7 @@ export default function WhatIsAStoopSale() {
           {/* CTA */}
           <div className="mt-12 p-8 bg-gradient-to-r from-[#FF6F61] to-[#F5A623] rounded-2xl text-white text-center">
             <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'Poppins, sans-serif' }}>Ready to Find or Host a Stoop Sale?</h3>
-            <p className="mb-6 text-white/90">Browse hundreds of local stoop sales or list your own for free.</p>
+            <p className="mb-6 text-white/90">Browse local stoop sales or list your own for free.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/yard-sales" className="px-6 py-3 bg-white text-[#FF6F61] rounded-xl font-semibold hover:bg-gray-100 transition-colors">Browse Sales →</Link>
               <Link to="/add-yard-sale" className="px-6 py-3 bg-[#2E3A59] text-white rounded-xl font-semibold hover:bg-[#1a2842] transition-colors">List Your Sale Free</Link>

@@ -129,7 +129,7 @@ export default function NeighborhoodLandingPage({ config }) {
 
         <div className="bg-gradient-to-r from-[#14B8FF] to-[#0da3e6] rounded-2xl p-8 text-white text-center">
           <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>Have a sale in {neighborhood}?</h3>
-          <p className="text-white/90 mb-6">List for free and reach thousands of local buyers</p>
+          <p className="text-white/90 mb-6">List for free and reach local buyers</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button onClick={() => navigate(createPageUrl('AddYardSale'))} className="bg-white text-[#14B8FF] hover:bg-gray-100 font-semibold">
               List Your Sale Free
