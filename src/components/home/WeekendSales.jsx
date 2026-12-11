@@ -1,3 +1,4 @@
+import ListingSource from '@/components/sales/ListingSource';
 import { weekendWindow } from '@/lib/saleArea.mjs';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -46,7 +47,7 @@ export default function WeekendSales() {
               This Weekend's Sales
             </h2>
             <p className="text-muted-foreground mt-1 text-sm md:text-base">
-              {sales.length} {sales.length === 1 ? "listing" : "listings"} across the US. Check the source and pickup terms before you go.
+              {isLoading ? 'Checking weekend listings…' : sales.length + (sales.length === 1 ? ' listing' : ' listings') + ' across the US.'} Check the source and pickup terms before you go.
             </p>
           </div>
           <Link
@@ -99,7 +100,7 @@ export default function WeekendSales() {
                   to={`/YardSaleDetails?id=${sale.id}`}
                   className="block bg-card border border-border rounded-2xl overflow-hidden hover:border-primary hover:shadow-card-hover transition-all group h-full"
                 >
-                  {sale.photos && sale.photos.length > 0 ? (
+                  {!sale.is_imported && sale.photos?.length > 0 ? (
                     <div className="h-32 overflow-hidden bg-muted">
                       <img
                         src={sale.photos[0]}
@@ -108,12 +109,9 @@ export default function WeekendSales() {
                         loading="lazy"
                       />
                     </div>
-                  ) : (
-                    <div className="h-32 bg-gradient-to-br from-primary/10 to-accent-warm/10 flex items-center justify-center">
-                      <MapPin className="w-8 h-8 text-primary/40" />
-                    </div>
-                  )}
+                  ) : null}
                   <div className="p-4">
+                    <ListingSource sale={sale} />
                     <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1 mb-2">
                       {sale.title}
                     </h3>
@@ -132,7 +130,7 @@ export default function WeekendSales() {
                     <div className="flex items-center gap-1 text-xs text-muted-foreground mt-1.5">
                       <MapPin className="w-3.5 h-3.5" />
                       <span className="truncate">
-                        {sale.general_location || `${sale.city}, ${sale.state}`}
+                        {sale.city && sale.state ? [sale.city,sale.state].join(", ") : sale.general_location || `${sale.city}, ${sale.state}`}
                       </span>
                     </div>
                   </div>
@@ -152,10 +150,10 @@ export default function WeekendSales() {
               List your sale — free
             </Link>
             <Link
-              to="/yard-sales"
+              to="/yard-sales-near-me-this-weekend"
               className="inline-flex items-center gap-1.5 text-primary font-medium text-sm hover:underline"
             >
-              View all sales on the map <ArrowRight className="w-4 h-4" />
+              Filter by state and day <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         )}

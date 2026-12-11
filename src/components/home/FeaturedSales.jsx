@@ -26,9 +26,9 @@ export default function FeaturedSales({ sales = [] }) {
     <section className="py-16 md:py-20 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Handpicked"
+          eyebrow="Posted by hosts"
           title={t('featuredSales')}
-          subtitle={t('featuredSubtitle')}
+          subtitle="Community posts, with featured listings first."
           action={
             <Link to={createPageUrl('yard-sales')} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
               {t('viewAllSales')} <ArrowRight className="h-4 w-4" />

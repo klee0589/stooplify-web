@@ -89,6 +89,8 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      <Route path="/blog/:slug" element={<LayoutWrapper currentPageName="Blog"><Pages.BlogSlug /></LayoutWrapper>} />
+      <Route path="/sale/:slug" element={<LayoutWrapper currentPageName="SalePage"><Pages.SalePage /></LayoutWrapper>} />
       <Route path="/find-stoop-sales-near-you" element={<LayoutWrapper currentPageName="find-stoop-sales-near-you"><FindStoopSalesNearYou /></LayoutWrapper>} />
       <Route path="/how-to-price-items-stoop-sale" element={<LayoutWrapper currentPageName="how-to-price-items-stoop-sale"><HowToPriceItemsStoopSale /></LayoutWrapper>} />
       <Route path="/where-to-post-yard-sale-online" element={<LayoutWrapper currentPageName="where-to-post-yard-sale-online"><WhereToPostYardSaleOnline /></LayoutWrapper>} />

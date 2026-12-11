@@ -5,9 +5,9 @@ import SectionHeader from './SectionHeader';
 import HomePhoto from './HomePhoto';
 
 const FEATURED_GUIDES = [
-  { label: 'Advertise Your Sale', url: '/guides-advertise-yard-sale', tag: 'Marketing', image: 'hosting' },
-  { label: 'Best Days & Times', url: '/guides-best-time-yard-sale', tag: 'Timing', image: 'stoop' },
-  { label: 'Pricing Your Items', url: '/guides-pricing-yard-sale-items', tag: 'Strategy', image: 'records' },
+  { label: 'Queens garage sales without a car', url: '/blog/queens-garage-sales-without-a-car', tag: 'Queens', image: 'hosting' },
+  { label: 'Free or for sale on an NYC stoop?', url: '/blog/free-or-for-sale-nyc-stoop', tag: 'NYC', image: 'stoop' },
+  { label: 'Four questions before buying used vinyl', url: '/blog/buying-used-vinyl-records-brooklyn-stoop-sales', tag: 'Brooklyn', image: 'records' },
 ];
 
 const MORE_GUIDES = [
@@ -23,7 +23,7 @@ export default function GuidesGrid() {
         <SectionHeader
           eyebrow="NYC & NJ seller tips"
           title="Yard sale guides"
-          subtitle="Everything you need to host or find an amazing sale in NYC and New Jersey."
+          subtitle="Practical notes on secondhand shopping in New York City."
           action={
             <Link
               to="/guides"

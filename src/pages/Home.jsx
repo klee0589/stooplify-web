@@ -1,3 +1,4 @@
+import HomeTools from '@/components/home/HomeTools';
 import React, { useState, useEffect, Suspense } from 'react';
 import StooplifyChat from '../components/StooplifyChat';
 import { useTranslation } from '../components/translations';
@@ -6,21 +7,15 @@ import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/lib/trackEvent';
 import { activeSaleQuery } from '@/lib/listingLifecycle';
 import SEO from '../components/SEO';
-import HolidayBanner from '../components/home/HolidayBanner';
 import HeroSection from '../components/home/HeroSection';
 import QuickNav from '../components/home/QuickNav';
 import WeekendSales from '../components/home/WeekendSales';
 import DiscoverBand from '../components/home/DiscoverBand';
 import HomeMapSection from '../components/home/HomeMapSection';
 import HowItWorks from '../components/home/HowItWorks';
-import Benefits from '../components/home/Benefits';
 import FeaturedSales from '../components/home/FeaturedSales';
-import CTASection from '../components/home/CTASection';
 import FreeNearYou from '../components/home/FreeNearYou';
-import TrendingNeighborhoods from '../components/home/TrendingNeighborhoods';
-import SocialSection from '../components/home/SocialSection';
 import GuidesGrid from '../components/home/GuidesGrid';
-import SeoTextBlock from '../components/home/SeoTextBlock';
 import HomeFaq from '../components/home/HomeFaq';
 import FinalCta from '../components/home/FinalCta';
 import { deferAnalyticsLoad } from '../components/AnalyticsLoader';
@@ -51,12 +46,12 @@ export default function Home() {
   const { data: sales = [] } = useQuery({
     queryKey: ['featuredSales'],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), '-date', 100);
+      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', is_imported: { $ne: true } }), '-date', 100);
       const now = new Date();
       now.setHours(0, 0, 0, 0);
 
       const upcomingSales = allSales.filter(sale => {
-        if (!sale.date) return false;
+        if (!sale.date || sale.is_imported || sale.is_free_item) return false;
         const [y, m, d] = sale.date.split('-').map(Number);
         return new Date(y, m - 1, d) >= now;
       });
@@ -94,7 +89,7 @@ export default function Home() {
     "@type": "WebSite",
     "name": "Stooplify",
     "url": "https://stooplify.com",
-    "description": "Discover amazing yard sales, garage sales, estate sales, and Brooklyn stoop sales near you. Find hidden treasures at unbeatable prices from local sellers in your neighborhood.",
+    "description": "Compare sales by location and date, plan a pickup and print price cards. Includes host posts and imported events.",
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://stooplify.com/yard-sales?search={search_term_string}",
@@ -106,29 +101,24 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <SEO
         title="Garage Sales Near Me — NYC Stoop & Yard Sale Finder | Stooplify"
-        description="Find garage sales, yard sales & stoop sales near you this weekend. Live map for Brooklyn, Queens, Manhattan, the Bronx & NJ. Free to browse and list."
+        description="Browse community posts and imported sales on the US map. Compare weekend listings, print yard sale price cards or calculate the real cost of picking up a free item."
         keywords="garage sales near me, yard sales near me, garage sale finder, brooklyn stoop sale, stoop sales NYC, Queens yard sales, Manhattan garage sales, Bronx yard sales, New Jersey yard sales, Jersey City stoop sale, Hoboken yard sale, NYC stoop sale"
         structuredData={structuredData}
       />
 
-      <HolidayBanner />
       <HeroSection />
       <QuickNav />
+      <HomeTools />
+      <WeekendSales />
+      <HomeMapSection />
       <Suspense fallback={<div className="h-96 bg-muted animate-pulse" />}>
         <FeaturedSales sales={sales} />
       </Suspense>
-      <HomeMapSection />
-      <DiscoverBand />
-      <HowItWorks />
-      <Benefits />
-      <WeekendSales />
-      <TrendingNeighborhoods />
       <FreeNearYou />
-      <CTASection />
+      <HowItWorks />
       <GuidesGrid />
-      <SeoTextBlock />
+      <DiscoverBand />
       <HomeFaq />
-      <SocialSection />
       <StooplifyChat />
       <FinalCta />
     </div>

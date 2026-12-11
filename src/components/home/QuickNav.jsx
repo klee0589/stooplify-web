@@ -7,15 +7,15 @@ import { createPageUrl } from '../../utils';
 const LINKS = [
   {
     title: 'Live map',
-    sub: 'See every sale',
+    sub: 'Browse locations',
     href: createPageUrl('yard-sales'),
     icon: Map,
     tint: 'bg-primary/10 text-primary',
   },
   {
     title: 'This weekend',
-    sub: 'Plan your route',
-    href: createPageUrl('Calendar'),
+    sub: 'By state & day',
+    href: '/yard-sales-near-me-this-weekend',
     icon: CalendarDays,
     tint: 'bg-amber-500/10 text-amber-600',
   },
@@ -28,7 +28,7 @@ const LINKS = [
   },
   {
     title: 'Post a sale',
-    sub: 'Free in 2 minutes',
+    sub: 'Share the details',
     href: createPageUrl('add-yard-sale'),
     icon: PlusCircle,
     tint: 'bg-accent-warm/10 text-accent-warm',

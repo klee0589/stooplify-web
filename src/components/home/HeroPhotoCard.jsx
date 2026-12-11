@@ -13,7 +13,7 @@ export default function HeroPhotoCard({ photos: heroPhotos = [] }) {
     <div className="mx-auto w-full max-w-xl lg:ml-auto">
       <div className="mb-3 flex items-center justify-between gap-3 text-xs font-medium text-muted-foreground">
         <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-accent-warm" aria-hidden="true" /> Around the neighborhood</span>
-        <span>NYC &amp; New Jersey</span>
+        <span>Secondhand finds</span>
       </div>
 
       <div className="grid aspect-[6/5] grid-cols-5 grid-rows-2 gap-2.5 sm:gap-3">
@@ -38,7 +38,7 @@ export default function HeroPhotoCard({ photos: heroPhotos = [] }) {
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/85 sm:text-xs">{showLivePhoto ? 'From the community' : 'The joy of a good find'}</p>
             <HeroFlipLabel className="mt-1.5 font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl" />
-            <p className="mt-2 max-w-[13rem] text-xs text-white/80">Whatever you call it, it is happening near you.</p>
+            <p className="mt-2 max-w-[13rem] text-xs text-white/80">Check dates and availability on the map.</p>
           </div>
         </div>
 

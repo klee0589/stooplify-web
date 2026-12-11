@@ -44,7 +44,7 @@ export default function HeroSection() {
     queryKey: ['heroPhotos'],
     queryFn: async () => {
       const sales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), '-created_date', 50);
-      const photos = sales.flatMap((s) => s.photos || []).filter(Boolean);
+      const photos = sales.filter(s => !s.is_imported && s.date && new Date(s.date + 'T23:59:59') >= new Date()).flatMap((s) => s.photos || []).filter(Boolean);
       for (let i = photos.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [photos[i], photos[j]] = [photos[j], photos[i]];
@@ -99,10 +99,10 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs sm:text-sm font-medium text-muted-foreground shadow-card"
             >
               <Snowflake className="h-3.5 w-3.5 text-accent-warm" />
-              Holiday sales are live across the United States
+              Stoop, yard and estate sale finder
             </motion.span>
 
-            <motion.h1
+            <motion.h1 aria-label="Find stoop, yard and garage sales across the US"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, ease }}
@@ -113,7 +113,7 @@ export default function HeroSection() {
                 <HeroFlipWord />
                 <span>SALES</span>
               </span>
-              <span className="mt-3 block text-primary">anywhere in the US</span>
+              <span className="mt-3 block text-primary">across the US</span>
             </motion.h1>
 
             <motion.p
@@ -122,7 +122,7 @@ export default function HeroSection() {
               transition={{ delay: 0.3, ease }}
               className="mt-5 max-w-lg mx-auto lg:mx-0 text-base sm:text-lg text-muted-foreground leading-relaxed"
             >
-              Search any city or ZIP to find live yard sales, stoop sales, and free giveaways near you — updated every day.
+              Explore the map by city or ZIP. We show host posts alongside imported sale and auction listings. Check the source for changes before traveling.
             </motion.p>
 
             <motion.div
@@ -183,11 +183,11 @@ export default function HeroSection() {
                 {statsLoading
                   ? <span className="inline-block h-4 w-6 rounded bg-muted animate-pulse align-middle" />
                   : <strong className="font-semibold text-foreground">{statsData?.activeSales ?? 0}</strong>}
-                {' '}active sales
+                {' '}US listings
               </span>
               <span className="inline-flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-accent-warm" />
-                Free items available
+                Free to browse
               </span>
               <a
                 href="#how-it-works"

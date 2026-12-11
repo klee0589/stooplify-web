@@ -58,18 +58,18 @@ export default function FeaturedSaleCard({ sale }) {
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-4 w-4 text-primary" />
-            {formatDate(sale.date)}
+            {formatDate(sale.date)} · {sale.city}, {sale.state}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock className="h-4 w-4 text-accent-warm" />
-            {sale.start_time || '8am'} – {sale.end_time || '2pm'}
+            {[sale.start_time, sale.end_time].filter(Boolean).join(' – ') || 'Confirm hours'}
           </span>
         </div>
 
         <div className="mt-auto flex items-center justify-between border-t border-border pt-4 mt-5">
           <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <Eye className="h-3.5 w-3.5" />
-            {sale.views || 0} views
+            {sale.views || 0} {sale.views === 1 ? 'view' : 'views'}
           </span>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
             Details <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
