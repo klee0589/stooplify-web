@@ -7,6 +7,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="/manifest.json" />
 
+    <!-- Dark theme by default, applied before first paint (saved light preference wins) -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('stooplify_theme') !== 'light') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
     <!-- Favicon — Stooplify branded -->
     <link rel="icon" type="image/png" href="https://base44files.s3.us-east-1.amazonaws.com/stooplify/Stooplify-07-favicon.png" />
     <link rel="apple-touch-icon" href="https://base44files.s3.us-east-1.amazonaws.com/stooplify/Stooplify-07-favicon.png" />
