@@ -493,6 +493,7 @@ export default function YardSaleDetails() {
       <div className="min-h-screen bg-background flex flex-col items-center justify-center">
         <div className="text-center">
           <h2 className="font-heading text-2xl font-bold text-foreground mb-4">
+            <SEO title="Listing unavailable | Stooplify" noindex />
             {t('saleNotFound')}
           </h2>
           <Link to={createPageUrl('YardSales')}>

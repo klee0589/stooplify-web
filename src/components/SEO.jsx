@@ -25,6 +25,7 @@ export default function SEO({
       try {
         const u = new URL(rawUrl);
         // Keep ?id= only for the legacy YardSaleDetails route
+        if (u.pathname.toLowerCase() === '/blog' && Number.isInteger(Number(u.searchParams.get('page'))) && Number(u.searchParams.get('page')) > 1) return u.origin + '/blog?page=' + Number(u.searchParams.get('page'));
         if (u.pathname === '/YardSaleDetails' && u.searchParams.has('id')) {
           return `${u.origin}${u.pathname}?id=${u.searchParams.get('id')}`;
         }

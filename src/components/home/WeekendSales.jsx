@@ -14,11 +14,11 @@ export default function WeekendSales() {
   const satStr = format(start, 'yyyy-MM-dd');
   const sunStr = format(end, 'yyyy-MM-dd');
 
-  const { data: sales = [], isLoading } = useQuery({
+  const { data: sales = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['weekendSales', satStr, sunStr],
     queryFn: async () => {
       const rows = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: satStr, $lte: sunStr } }), 'date', 500);
-      return rows.filter(s => !s.is_free_item);
+      return rows.filter(s => !s.is_free_item && !(new Date(s.date + 'T' + (s.end_time || '23:59')) < new Date()));
     },
     staleTime: 120000,
   });
@@ -47,7 +47,7 @@ export default function WeekendSales() {
               This Weekend's Sales
             </h2>
             <p className="text-muted-foreground mt-1 text-sm md:text-base">
-              {isLoading ? 'Checking weekend listings…' : sales.length + (sales.length === 1 ? ' listing' : ' listings') + ' across the US.'} Check the source and pickup terms before you go.
+              {isError ? 'Could not load this weekend’s listings.' : isLoading ? 'Checking weekend listings…' : sales.length + (sales.length === 1 ? ' listing' : ' listings') + ' across the US.'} Check the source and pickup terms before you go.
             </p>
           </div>
           <Link
@@ -64,6 +64,8 @@ export default function WeekendSales() {
               <div key={i} className="h-40 bg-card border border-border rounded-2xl animate-pulse" />
             ))}
           </div>
+        ) : isError ? (
+          <button type="button" className="font-semibold underline" onClick={() => refetch()}>Try again</button>
         ) : sales.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 10 }}

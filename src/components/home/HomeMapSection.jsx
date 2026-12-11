@@ -15,7 +15,7 @@ export default function HomeMapSection() {
     queryFn: async () => {
       const page = await base44.entities.YardSale.filter(
         activeSaleQuery({ status: 'approved', date: { $gte: today } }),
-        { sort: 'date', limit: 200 }
+        { sort: 'date', limit: 500 }
       );
       return Array.isArray(page) ? page : (page?.items || []);
     },
@@ -27,11 +27,11 @@ export default function HomeMapSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Live map"
-          title="See what's happening on your block"
+          title="Find your next stop"
           subtitle={
             sales.length > 0
-              ? `${sales.length} upcoming sale${sales.length === 1 ? '' : 's'} pinned right now. Tap a pin to see the details.`
-              : 'Every approved sale is pinned here as soon as it goes live.'
+              ? `${sales.length} upcoming listing${sales.length === 1 ? '' : 's'} in the map search. Tap a pin to see the details.`
+              : 'Check back for new listings if you don’t see a pin nearby.'
           }
           action={
             <Link to="/yard-sales" className="inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4">

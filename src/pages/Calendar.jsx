@@ -125,7 +125,7 @@ export default function Calendar() {
   const { data: allSales = [] } = useQuery({
     queryKey: ['calendarSales'],
     queryFn: async () => {
-      const sales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }));
+      const sales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: format(new Date(), 'yyyy-MM-dd') } }), 'date', 500);
       const now = new Date();
       now.setHours(0, 0, 0, 0); // Start of today
       // Only upcoming/live sales

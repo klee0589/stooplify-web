@@ -55,7 +55,7 @@ export default function BlogSlug() {
   const location = useLocation();
 
   // Extract slug from the path: /blog/some-slug → "some-slug"
-  const pathParts = location.pathname.split('/');
+  const pathParts = location.pathname.split('/').filter(Boolean);
   const slug = pathParts[pathParts.length - 1] || null;
 
   const [language, setLanguage] = useState(() => localStorage.getItem('stooplify_lang') || 'en');
@@ -140,10 +140,12 @@ export default function BlogSlug() {
     );
   }
 
-  if (error || !post) {
+  if (error) return <div role="alert" className="mx-auto max-w-xl px-6 py-24 text-center">We couldn’t load this article. <button type="button" className="underline" onClick={() => window.location.reload()}>Try again</button></div>;
+  if (!post) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
+          <SEO title="Article unavailable | Stooplify" noindex />
           <h1 className="text-2xl font-bold mb-4">{t.postNotFound}</h1>
           <Button onClick={() => navigate(createPageUrl('Blog'))}>{t.backBtn}</Button>
         </div>

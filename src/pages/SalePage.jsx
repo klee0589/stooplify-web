@@ -62,7 +62,7 @@ export default function SalePage() {
     queryKey: ['salePageSlug', shortId],
     queryFn: async () => {
       if (!shortId) return null;
-      const all = await base44.entities.YardSale.list('-date', 200);
+      const all = await base44.entities.YardSale.filter({status: 'approved'}, '-date', 500);
       return all.find(s => s.id.endsWith(shortId) || s.id.slice(-8) === shortId) || null;
     },
     enabled: !!shortId,
@@ -352,7 +352,7 @@ export default function SalePage() {
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-wide">Time</p>
                   <p className="font-semibold text-gray-900 dark:text-white">
-                    {sale.start_time || '8:00 AM'} – {sale.end_time || '2:00 PM'}
+                    {[sale.start_time,sale.end_time].filter(t => typeof t === 'string' && /\d/.test(t)).join(' – ') || 'Confirm hours'}
                   </p>
                 </div>
               </div>
@@ -430,6 +430,7 @@ export default function SalePage() {
                       )}
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-[#14B8FF] truncate">{s.title}</p>
+                        <ListingSource sale={s} />
                         <p className="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
                           {s.date ? format(parseISO(s.date), 'MMM d') : 'TBD'}

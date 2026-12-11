@@ -43,7 +43,7 @@ export default function WeekendSalesPage({ config }) {
     weekendStart.getDay() === weekendEnd.getDay() ? '' : `–${format(weekendEnd, weekendStart.getMonth() === weekendEnd.getMonth() ? 'd' : 'MMM d')}`
   );
 
-  const { data: sales = [], isLoading } = useQuery({
+  const { data: sales = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['weekendSales', canonicalUrl, format(weekendStart, 'yyyy-MM-dd')],
     queryFn: async () => {
       const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: format(weekendStart, 'yyyy-MM-dd'), $lte: format(weekendEnd, 'yyyy-MM-dd') } }), 'date', 500);
@@ -75,8 +75,7 @@ export default function WeekendSalesPage({ config }) {
     "@type": "CollectionPage",
     "name": dynamicMetaTitle,
     "description": metaDescription,
-    "url": canonicalUrl,
-    "dateModified": new Date().toISOString()
+    "url": canonicalUrl
   };
 
   return (
@@ -116,7 +115,7 @@ export default function WeekendSalesPage({ config }) {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {sales.length > 0 && <WeekendFilters {...{sales,region,setRegion,day,setDay,direct,setDirect}} />}
         {/* Live count */}
-        {!isLoading && (
+        {!isLoading && !isError && (
           <div className="flex items-center gap-3 mb-8">
             <div className="flex items-center gap-2 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 px-4 py-2 rounded-full text-sm font-medium">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
@@ -135,6 +134,8 @@ export default function WeekendSalesPage({ config }) {
             <div className="flex justify-center py-12">
               <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#FF6F61] border-t-transparent" />
             </div>
+          ) : isError ? (
+            <p role="alert">Weekend listings are unavailable. <button type="button" className="underline" onClick={() => refetch()}>Try again</button></p>
           ) : sales.length === 0 ? (
             <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-12 text-center">
               <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-4" />

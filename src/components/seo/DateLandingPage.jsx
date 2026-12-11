@@ -21,22 +21,22 @@ export default function DateLandingPage({ config }) {
     const now = new Date();
     if (dateFilter === 'today') return now;
     if (dateFilter === 'tomorrow') { const d = new Date(now); d.setDate(d.getDate() + 1); return d; }
-    if (dateFilter === 'saturday') return nextSaturday(now);
-    if (dateFilter === 'sunday') return nextSunday(now);
+    if (dateFilter === 'saturday') return now.getDay() === 6 ? now : nextSaturday(now);
+    if (dateFilter === 'sunday') return now.getDay() === 0 ? now : nextSunday(now);
     return now;
   }, [dateFilter]);
 
   const { data: sales = [], isLoading } = useQuery({
     queryKey: ['dateLandingSales', dateFilter, locationFilter],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), '-date', 100);
+      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: format(targetDate, 'yyyy-MM-dd') }), 'date', 500);
       return allSales.filter((sale) => {
         if (!sale.date) return false;
         const saleDate = parseISO(sale.date);
         const matchesDate = isSameDay(saleDate, targetDate);
         if (!locationFilter) return matchesDate;
         const loc = (sale.city || sale.state || sale.general_location || '').toLowerCase();
-        const matchesLocation = locationFilter.some(l => loc.includes(l.toLowerCase()));
+        const matchesLocation = locationFilter.some(l => loc === l.toLowerCase());
         return matchesDate && matchesLocation;
       });
     }

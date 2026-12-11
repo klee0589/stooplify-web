@@ -19,7 +19,7 @@ export default function CategoryLandingPage({ config }) {
   const { data: sales = [], isLoading } = useQuery({
     queryKey: ['categorySales', category],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), '-date', 100);
+      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: format(new Date(), 'yyyy-MM-dd') } }), 'date', 500);
       const now = new Date();
       return allSales.filter((sale) => {
         const cats = sale.categories || (sale.category ? [sale.category] : []);

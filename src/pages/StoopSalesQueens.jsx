@@ -8,7 +8,7 @@ const config = {
   metaDescription: 'Find stoop sales and yard sales in Queens, NY this weekend. Astoria, Jackson Heights, Long Island City, Flushing & more. Live listings updated daily on Stooplify.',
   keywords: 'queens stoop sales, yard sales queens ny, astoria stoop sale, jackson heights yard sale, long island city stoop sale, flushing yard sales, queens yard sales this weekend 2026',
   h1: 'Queens Stoop Sales & Yard Sales — Find Local Sales This Weekend',
-  intro: 'Browse upcoming stoop sales and yard sales across Queens — from Astoria to Jackson Heights, Flushing to Long Island City. Every sale listed on Stooplify with real-time updates.',
+  intro: 'Browse upcoming stoop sales and yard sales across Queens — from Astoria to Jackson Heights, Flushing to Long Island City. Check the listed source and hours before planning a pickup.',
   neighborhoods: ['Astoria', 'Jackson Heights', 'Long Island City', 'Flushing', 'Forest Hills', 'Jamaica', 'Bayside', 'Sunnyside', 'Woodside', 'Richmond Hill'],
   canonicalUrl: 'https://stooplify.com/stoop-sales-queens',
   relatedCities: [

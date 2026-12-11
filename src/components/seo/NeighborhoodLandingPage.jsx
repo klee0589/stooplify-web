@@ -19,14 +19,13 @@ export default function NeighborhoodLandingPage({ config }) {
   const { data: sales = [], isLoading } = useQuery({
     queryKey: ['neighborhoodSales', neighborhood, city],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), '-date', 50);
+      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: format(new Date(), 'yyyy-MM-dd') } }), 'date', 500);
       const now = new Date();
       return allSales.filter((sale) => {
         const loc = (sale.general_location || '').toLowerCase();
         const saleCity = (sale.city || '').toLowerCase();
         const hood = neighborhood.toLowerCase();
-        const matchesHood = loc.includes(hood) || saleCity.includes(hood) ||
-          loc.includes(city.toLowerCase()) || saleCity.includes(city.toLowerCase());
+        const matchesHood = (loc.includes(hood) || saleCity === hood) && (!sale.state || sale.state === config.state);
         const saleEnd = new Date(`${sale.date}T${sale.end_time || '23:59'}`);
         return matchesHood && saleEnd >= now;
       });
