@@ -50,8 +50,8 @@
       (function() {
         var ROUTE_META = {
           '/': {
-            title: 'Stoop Sales NYC — Brooklyn, Queens & Manhattan Listings | Stooplify',
-            description: 'Browse live stoop sales in Brooklyn, Queens, and Manhattan this weekend. Find hidden treasures near you — furniture, clothing, antiques & more. Free to list.',
+            title: 'Garage Sales Near Me — NYC Stoop & Yard Sale Finder | Stooplify',
+            description: 'Browse community posts and imported sales on the US map. Compare weekend listings, print yard sale price cards or calculate the real cost of picking up a free item.',
             robots: 'index, follow'
           },
           '/yard-sales': {
@@ -130,7 +130,7 @@
             robots: 'index, follow'
           },
           '/stoop-sales-manhattan': {
-            title: 'Manhattan Stoop Sales — This Weekend's Stoop Sales in Manhattan NYC | Stooplify',
+            title: 'Upcoming Stoop Sales in Manhattan | Stooplify',
             description: 'Browse Manhattan stoop sales and yard sales happening this weekend.',
             robots: 'index, follow'
           },
@@ -150,28 +150,28 @@
             robots: 'index, follow'
           },
           '/garage-sales-nyc': {
-            title: 'Garage Sales NYC — Find Garage & Yard Sales This Weekend in New York | Stooplify',
-            description: 'Find garage sales, yard sales, and stoop sales across all five NYC boroughs this weekend.',
+            title: 'Garage Sales in NYC | Upcoming Listings | Stooplify',
+            description: 'Check dates, locations and sources for upcoming garage, yard and estate sales in NYC. See how to plan your pickup and find the map.',
             robots: 'index, follow'
           },
           '/garage-sales-brooklyn': {
-            title: 'Brooklyn Garage Sales This Weekend — Browse Live Listings | Stooplify',
-            description: 'Browse garage sales and yard sales in Brooklyn this weekend.',
+            title: 'Garage Sales in Brooklyn | Upcoming Listings | Stooplify',
+            description: 'Check dates, locations and sources for upcoming garage, yard and estate sales in Brooklyn. See how to plan your pickup and find the map.',
             robots: 'index, follow'
           },
           '/garage-sales-manhattan': {
-            title: 'Manhattan Garage Sales & Yard Sales This Weekend | Stooplify',
-            description: 'Find garage sales and yard sales in Manhattan this weekend.',
+            title: 'Garage Sales in Manhattan | Upcoming Listings | Stooplify',
+            description: 'Check dates, locations and sources for upcoming garage, yard and estate sales in Manhattan. See how to plan your pickup and find the map.',
             robots: 'index, follow'
           },
           '/garage-sales-queens': {
-            title: 'Garage Sales Queens — Find Garage & Yard Sales This Weekend in Queens NYC | Stooplify',
-            description: 'Browse garage sales and yard sales in Queens this weekend.',
+            title: 'Garage Sales in Queens | Upcoming Listings | Stooplify',
+            description: 'Check dates, locations and sources for upcoming garage, yard and estate sales in Queens. See how to plan your pickup and find the map.',
             robots: 'index, follow'
           },
           '/garage-sales-bronx': {
-            title: 'Garage Sales Bronx — Find Garage & Yard Sales This Weekend in the Bronx | Stooplify',
-            description: 'Find garage sales and yard sales in the Bronx this weekend.',
+            title: 'Garage Sales in the Bronx | Upcoming Listings | Stooplify',
+            description: 'Check dates, locations and sources for upcoming garage, yard and estate sales in the Bronx. See how to plan your pickup and find the map.',
             robots: 'index, follow'
           },
           '/garage-sales-san-francisco': {
@@ -353,7 +353,7 @@
         };
 
         var path = window.location.pathname.replace(/\/$/, '') || '/';
-        var meta = ROUTE_META[path];
+        var meta = ROUTE_META[path] || ROUTE_META[path.toLowerCase()];
 
         // Always set canonical from clean pathname only — strip all query params/hash
         // Exception: /YardSaleDetails keeps its ?id= param so Google can crawl individual sales
@@ -365,6 +365,8 @@
         if (isYardSaleDetails && idParam) {
           canonicalHref = 'https://stooplify.com/YardSaleDetails?id=' + idParam;
         }
+        var requestedPage = Number(new URLSearchParams(window.location.search).get('page'));
+        if (path.toLowerCase() === '/blog' && Number.isInteger(requestedPage) && requestedPage > 1) canonicalHref = 'https://stooplify.com/blog?page=' + requestedPage;
         var existingCanonical = document.querySelector('link[rel="canonical"]');
         if (existingCanonical) {
           existingCanonical.setAttribute('href', canonicalHref);

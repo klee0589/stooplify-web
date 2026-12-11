@@ -5,7 +5,7 @@ import { useTranslation } from '../components/translations';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/lib/trackEvent';
-import { activeSaleQuery } from '@/lib/listingLifecycle';
+import { activeSaleQuery, localDateStr } from '@/lib/listingLifecycle';
 import SEO from '../components/SEO';
 import HeroSection from '../components/home/HeroSection';
 import QuickNav from '../components/home/QuickNav';
@@ -46,7 +46,7 @@ export default function Home() {
   const { data: sales = [] } = useQuery({
     queryKey: ['featuredSales'],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', is_imported: { $ne: true } }), '-date', 100);
+      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: localDateStr() }, is_imported: { $ne: true } }), '-date', 100);
       const now = new Date();
       now.setHours(0, 0, 0, 0);
 

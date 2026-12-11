@@ -120,7 +120,7 @@ export default function YardSaleDetails() {
       // Fetch seller info via backend function
       const sellerEmail = found.created_by;
       const sellerUserId = found.created_by_id;
-      if (sellerEmail || sellerUserId) {
+      if (!found.is_imported && (sellerEmail || sellerUserId)) {
         try {
           const payload = sellerEmail ? { email: sellerEmail } : { id: sellerUserId };
           const { data } = await base44.functions.invoke('getSellerInfo', payload);

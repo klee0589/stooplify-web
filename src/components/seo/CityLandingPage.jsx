@@ -130,6 +130,7 @@ export default function CityLandingPage({ config }) {
               {h1}
             </h1>
             <p className="text-xl text-white/90 max-w-2xl mx-auto mb-8">{intro}</p>
+            <p className="mx-auto max-w-2xl mb-5 text-sm">Host posts and imported listings appear together. Confirm details at the source before traveling.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button onClick={() => navigate(createPageUrl('YardSales'))} className="bg-white text-[#1a2842] hover:bg-gray-100 font-semibold px-8 py-6 text-lg">
                 Browse All Sales
@@ -146,7 +147,7 @@ export default function CityLandingPage({ config }) {
         {/* Live Listings */}
         <section className="mb-16">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Upcoming {title} — Live Listings
+            Upcoming sales in {city}
           </h2>
           {isLoading ?
           <div className="flex justify-center py-12">
@@ -156,7 +157,7 @@ export default function CityLandingPage({ config }) {
           <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-12 text-center">
               <MapPin className="w-12 h-12 text-gray-300 mx-auto mb-4" />
               <p className="text-gray-500 dark:text-gray-400 text-lg mb-4">No upcoming sales listed right now</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm mb-6">Be the first to list a sale in {city}!</p>
+              <p className="text-gray-400 dark:text-gray-500 text-sm mb-6">Check back or add a sale in {city}.</p>
               <Button onClick={() => navigate(createPageUrl('AddYardSale'))} className="bg-[#14B8FF] text-white">
                 List Your Sale Free
               </Button>
@@ -175,7 +176,7 @@ export default function CityLandingPage({ config }) {
                     <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-3 flex-wrap">
                       <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{format(parseISO(sale.date), 'MMM d')}</span>
                       {sale.start_time && <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{sale.start_time}</span>}
-                      <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{sale.general_location}</span>
+                      <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{[sale.city, sale.general_location !== sale.city && sale.general_location].filter(Boolean).join(' · ')}</span>
                     </div>
                     {sale.categories && sale.categories.length > 0 &&
                 <div className="flex gap-1 mt-auto">

@@ -35,7 +35,7 @@ const CITY_CONFIG = {
 };
 
 export default function FreeStuffCity() {
-  const slug = window.location.pathname.replace('/', '');
+  const slug = window.location.pathname.toLowerCase().split('/').filter(Boolean)[0];
   const config = CITY_CONFIG[slug] || CITY_CONFIG['free-stuff-nyc'];
   const [userLocation, setUserLocation] = useState(null);
 

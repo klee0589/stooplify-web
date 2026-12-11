@@ -21,15 +21,15 @@ export default function GuidesGrid() {
     <section className="py-16 md:py-20 bg-card border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="NYC & NJ seller tips"
-          title="Yard sale guides"
+          eyebrow="Local reading"
+          title="From the Stooplify blog"
           subtitle="Practical notes on secondhand shopping in New York City."
           action={
             <Link
-              to="/guides"
+              to="/blog"
               className="inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-card"
             >
-              View all guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Read more stories <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           }
         />
