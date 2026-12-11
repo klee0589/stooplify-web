@@ -1,3 +1,4 @@
+import PickupCost from '@/components/free/PickupCost';
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -165,12 +166,12 @@ export default function FreeItems() {
             <Loader2 className="w-8 h-8 text-green-500 animate-spin" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="text-center py-6">
             <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Gift className="w-10 h-10 text-green-500" />
             </div>
-            <h3 className="text-xl font-semibold text-[#2E3A59] dark:text-white mb-2">No free items yet</h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-4">Be the first to give something away in your neighborhood!</p>
+            <h3 className="text-xl font-semibold text-[#2E3A59] dark:text-white mb-2">{items.length ? "No items match your filters" : "No free items posted right now"}</h3>
+            <p className="text-gray-600 dark:text-gray-300 mb-4">Try a different filter or use the pickup calculator below.</p>
             <Link
               to={createPageUrl('add-yard-sale') + '?type=free'}
               className="inline-flex items-center gap-2 px-6 py-3 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition-colors"
@@ -191,6 +192,7 @@ export default function FreeItems() {
           </div>
         )}
 
+        <PickupCost />
         {/* SEO links */}
         <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
           <h2 className="text-xl font-bold text-[#2E3A59] dark:text-white mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>

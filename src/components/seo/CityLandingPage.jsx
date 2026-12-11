@@ -1,3 +1,4 @@
+import { saleArea } from '@/lib/saleArea.mjs';
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -25,7 +26,7 @@ const boroughIntros = {
   Manhattan: {
     how: "Manhattan stoop sales are compact but treasure-packed. With limited outdoor space, sellers are creative — setting up on building stoops, in courtyards, or on the sidewalk outside their buildings. You'll often find high-quality items from apartment cleanouts.",
     when: "Manhattan sales peak on weekend mornings, April through November. The Upper West Side, Harlem, and Washington Heights are especially active. Sales often run from 9am to 1pm.",
-    tips: "Follow neighborhood Facebook groups and Stooplify for last-minute listings. Bring a tote bag and MetroCard — the best finds often require a short subway hop between neighborhoods.",
+    tips: "Follow neighborhood Facebook groups and Stooplify for last-minute listings. Plan your return trip before you buy anything bulky — the best finds often require a short subway hop between neighborhoods.",
   },
   Bronx: {
     how: "The Bronx has a strong community tradition of outdoor sales, from sidewalk stoop sales to multi-family garage sales in driveways. Items range from furniture and electronics to clothing, collectibles, and household goods.",
@@ -50,7 +51,7 @@ const boroughFaqs = {
     { q: 'When are most garage sales in Queens?', a: 'Saturday and Sunday mornings, usually 8am to 2pm, with the busiest stretch from April through October. Astoria, Jackson Heights and Flushing see the most activity on Saturdays.' },
     { q: 'Which Queens neighborhoods have the most yard sales?', a: 'Astoria, Jackson Heights, Flushing, Forest Hills and Ridgewood are consistently the busiest. Apartment-heavy areas like Astoria and Long Island City lean toward stoop sales, while Bayside and Howard Beach see more driveway and garage sales.' },
     { q: 'Are Queens garage sales cash only?', a: 'Cash is still the default, but many sellers now accept Venmo, Cash App or Zelle. Check the payment options on each listing before you head out.' },
-    { q: 'Do I need a permit to host a garage sale in Queens?', a: 'Rules vary by block and building. Most small one-off sales need no permit, but co-ops, apartment buildings and sidewalk sales can have restrictions. Our NYC permit guide covers the details.' },
+    { q: 'Do I need a permit to host a garage sale in Queens?', a: 'NYC311 lists private-property garage sales as exempt from the General Vendor License. Ask your building about shared spaces and check with 311 before using a sidewalk.' },
   ],
   Manhattan: [
     { q: 'Where do stoop sales happen in Manhattan?', a: 'They cluster on the Upper West Side, Harlem, Washington Heights, the East Village and Hell\'s Kitchen. Space is tight, so sales are usually set up on stoops, in courtyards or on the sidewalk out front.' },
@@ -76,47 +77,11 @@ export default function CityLandingPage({ config }) {
   const faqs = boroughFaqs[city] || [];
 
   const { data: sales = [], isLoading } = useQuery({
-    queryKey: ['cityLandingSales', city, state],
+    queryKey: ['cityLandingSales', city, state, format(new Date(), 'yyyy-MM-dd')],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), '-date', 500);
-      const now = new Date();
-      console.log(`Filtering for ${city}, ${state}. Total approved sales: ${allSales.length}`);
-      if (allSales.length > 0) {
-        console.log('Sample sale:', { state: allSales[0].state, city: allSales[0].city, general_location: allSales[0].general_location });
-      }
-      // Map cities to zip code ranges
-      const zipRanges = {
-        'Brooklyn': [[11200, 11260]],
-        'Manhattan': [[10001, 10282]],
-        'Queens': [[11300, 11440], [11500, 11700]],
-        'Bronx': [[10451, 10475]],
-        'Staten Island': [[10300, 10320]]
-      };
-
-      const cityZipRanges = zipRanges[city] || [];
-      
-      const filtered = allSales.filter((sale) => {
-        const cityMatch = sale.city?.toLowerCase().includes(city.toLowerCase());
-        const generalLocationMatch = sale.general_location?.toLowerCase().includes(city.toLowerCase());
-        const neighborhoodMatch = (neighborhoods || []).some((n) =>
-          sale.general_location?.toLowerCase().includes(n.toLowerCase())
-        );
-        
-        // Check if zip code matches the city
-        let zipMatch = false;
-        if (sale.zip_code) {
-          const zip = parseInt(sale.zip_code);
-          zipMatch = cityZipRanges.some(([min, max]) => zip >= min && zip <= max);
-        }
-        
-        const matchesLocation = cityMatch || generalLocationMatch || neighborhoodMatch || zipMatch;
-        const saleDate = new Date(sale.date);
-        saleDate.setHours(23, 59, 59); // End of day
-        const isUpcoming = saleDate >= now;
-        return matchesLocation && isUpcoming;
-      });
-      console.log(`Matched sales: ${filtered.length}`);
-      return filtered;
+      const today = format(new Date(), 'yyyy-MM-dd');
+      const rows = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', state, date: { $gte: today } }), 'date', 500);
+      return rows.filter(s => !s.is_free_item && saleArea(s, city, state));
     }
   });
 

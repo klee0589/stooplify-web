@@ -1,3 +1,4 @@
+import { saleArea } from '@/lib/saleArea.mjs';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -33,17 +34,17 @@ function getThisWeekend() {
 
 export default function WeekendSalesPage({ config }) {
   const navigate = useNavigate();
-  const { title, metaTitle, metaDescription, keywords, h1, intro, cityFilter, neighborhoodFilter, canonicalUrl } = config;
+  const { title, metaTitle, metaDescription, keywords, h1, intro, cityFilter, canonicalUrl } = config;
 
   const { start: weekendStart, end: weekendEnd } = getThisWeekend();
   const weekendLabel = format(weekendStart, 'MMMM d') + (
-    weekendStart.getDay() === weekendEnd.getDay() ? '' : `–${format(weekendEnd, 'd')}`
+    weekendStart.getDay() === weekendEnd.getDay() ? '' : `–${format(weekendEnd, weekendStart.getMonth() === weekendEnd.getMonth() ? 'd' : 'MMM d')}`
   );
 
   const { data: sales = [], isLoading } = useQuery({
-    queryKey: ['weekendSales', canonicalUrl],
+    queryKey: ['weekendSales', canonicalUrl, format(weekendStart, 'yyyy-MM-dd')],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), 'date', 50);
+      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: format(weekendStart, 'yyyy-MM-dd'), $lte: format(weekendEnd, 'yyyy-MM-dd') } }), 'date', 500);
       const now = new Date();
       return allSales.filter(sale => {
         const saleDate = parseISO(sale.date);
@@ -53,17 +54,8 @@ export default function WeekendSalesPage({ config }) {
         const isWeekend = saleDate >= weekendStart && saleDate <= weekendEnd;
         if (!isWeekend || saleEnd < now) return false;
         
-        // City/neighborhood filter
-        if (cityFilter) {
-          const haystack = [sale.city, sale.state, sale.general_location, sale.zip_code].join(' ').toLowerCase();
-          const matchesCity = cityFilter.some(c => haystack.includes(c.toLowerCase()));
-          if (!matchesCity) return false;
-        }
-        if (neighborhoodFilter) {
-          const haystack = [sale.general_location, sale.city].join(' ').toLowerCase();
-          const matchesNeighborhood = neighborhoodFilter.some(n => haystack.includes(n.toLowerCase()));
-          if (!matchesNeighborhood) return false;
-        }
+        if (sale.is_free_item) return false;
+        if (cityFilter) return saleArea(sale, canonicalUrl.includes('brooklyn') ? 'Brooklyn' : 'New York City');
         return true;
       });
     }

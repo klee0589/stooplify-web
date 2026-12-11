@@ -1,3 +1,4 @@
+import { weekendWindow } from '@/lib/saleArea.mjs';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -8,33 +9,15 @@ import { Calendar, MapPin, Clock, PlusCircle, ArrowRight } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 
 export default function WeekendSales() {
-  // Calculate this weekend's date range (Saturday + Sunday)
-  const getWeekendDates = () => {
-    const now = new Date();
-    const day = now.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
-    let daysToSat = 6 - day;
-    if (day === 0) daysToSat = -1; // Sunday: Saturday was yesterday
-
-    const saturday = new Date(now);
-    saturday.setDate(now.getDate() + daysToSat);
-    const sunday = new Date(saturday);
-    sunday.setDate(saturday.getDate() + 1);
-
-    // Local calendar date — toISOString() would shift the weekend by a day in the evening
-    const fmt = (d) => format(d, 'yyyy-MM-dd');
-    return { satStr: fmt(saturday), sunStr: fmt(sunday) };
-  };
-
-  const { satStr, sunStr } = getWeekendDates();
+  const { start, end } = weekendWindow();
+  const satStr = format(start, 'yyyy-MM-dd');
+  const sunStr = format(end, 'yyyy-MM-dd');
 
   const { data: sales = [], isLoading } = useQuery({
     queryKey: ['weekendSales', satStr, sunStr],
     queryFn: async () => {
-      const allSales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), 'date', 50);
-      return allSales.filter((sale) => {
-        if (!sale.date) return false;
-        return sale.date >= satStr && sale.date <= sunStr;
-      });
+      const rows = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved', date: { $gte: satStr, $lte: sunStr } }), 'date', 500);
+      return rows.filter(s => !s.is_free_item);
     },
     staleTime: 120000,
   });
@@ -42,6 +25,7 @@ export default function WeekendSales() {
   const weekendLabel = (() => {
     const sat = parseISO(satStr);
     const sun = parseISO(sunStr);
+    if (satStr === sunStr) return format(sun, 'MMM d');
     const sameMonth = sat.getMonth() === sun.getMonth();
     if (sameMonth) {
       return `${format(sat, 'MMM d')}–${format(sun, 'd')}`;
@@ -62,11 +46,11 @@ export default function WeekendSales() {
               This Weekend's Sales
             </h2>
             <p className="text-muted-foreground mt-1 text-sm md:text-base">
-              Live yard sales & stoop sales happening near you this weekend
+              {sales.length} {sales.length === 1 ? "listing" : "listings"} across the US. Check the source and pickup terms before you go.
             </p>
           </div>
           <Link
-            to="/yard-sales"
+            to="/yard-sales-near-me-this-weekend"
             className="hidden sm:inline-flex items-center gap-1.5 text-primary font-medium text-sm hover:underline whitespace-nowrap"
           >
             View all <ArrowRight className="w-4 h-4" />
@@ -92,7 +76,7 @@ export default function WeekendSales() {
               No sales listed for this weekend yet
             </h3>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-              Know of a stoop sale? Add it in 30 seconds — free. Your listing reaches thousands of local buyers searching this weekend.
+              Hosting a sale? Add the date and neighborhood so shoppers can plan ahead.
             </p>
             <Link
               to="/add-yard-sale"

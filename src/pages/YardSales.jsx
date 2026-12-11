@@ -1,3 +1,4 @@
+import { weekendWindow } from '@/lib/saleArea.mjs';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../components/translations';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -288,7 +289,7 @@ export default function YardSales() {
 
     // Date filtering
     if (filters.date !== 'all' && sale.date) {
-      const saleDate = new Date(sale.date);
+      const saleDate = new Date(sale.date + 'T12:00:00');
       const today = new Date();
 
       switch (filters.date) {
@@ -304,9 +305,7 @@ export default function YardSales() {
           }
           break;
         case 'weekend':
-          const weekEnd = endOfWeek(today);
-          const friday = addDays(startOfWeek(today), 5);
-          if (!isWithinInterval(saleDate, { start: friday, end: weekEnd })) {
+          if (!isWithinInterval(saleDate, weekendWindow(today))) {
             return false;
           }
           break;
