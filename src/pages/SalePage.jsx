@@ -1,12 +1,11 @@
 import ListingSource from '@/components/sales/ListingSource';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { activeSaleQuery } from '@/lib/listingLifecycle';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { format, parseISO } from 'date-fns';
-import { motion } from 'framer-motion';
 import {
   MapPin, Calendar, Clock, Share2, ArrowRight, Navigation,
   Facebook, Twitter, Link2, Tag, Package, Sofa, Shirt, Zap, Baby, Crown, BookOpen, Dumbbell, Users

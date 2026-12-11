@@ -1,7 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 
 export default function About() {
   return (

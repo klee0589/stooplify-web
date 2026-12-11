@@ -2,7 +2,6 @@ import ListingSource from '@/components/sales/ListingSource';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
 import { MapPin, Calendar, Clock, ArrowRight, LocateFixed } from 'lucide-react';
@@ -142,7 +141,7 @@ function FitToSales({ signature, positions, enabled }) {
       return;
     }
     map.fitBounds(L.latLngBounds(positions), { padding: [48, 48], maxZoom: 12, animate: false });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [signature, enabled, map]);
   return null;
 }

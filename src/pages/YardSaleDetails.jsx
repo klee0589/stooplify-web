@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/lib/trackEvent';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { 
@@ -27,7 +27,6 @@ import SEO from '../components/SEO';
 import { isListingActive, LISTING_TTL_DAYS } from '@/lib/listingLifecycle';
 import AddressDisplay from '../components/sales/AddressDisplay';
 import TrustBadges from '../components/sales/TrustBadges';
-import SellerReputation from '../components/sales/SellerReputation';
 import ReportModal from '../components/sales/ReportModal';
 import ShareModal from '../components/sales/ShareModal';
 import SafetyNote from '../components/sales/SafetyNote';

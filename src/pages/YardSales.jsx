@@ -6,18 +6,16 @@ import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/lib/trackEvent';
 import { activeSaleQuery, localDateStr } from '@/lib/listingLifecycle';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Map, List, Loader2, MapPin, Calendar, Tag, Building2, Maximize2, Minimize2 } from 'lucide-react';
+import { Map, List, Loader2, Maximize2, Minimize2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import SEO from '../components/SEO';
 import SaleCard from '../components/sales/SaleCard';
 import SaleFilters from '../components/sales/SaleFilters';
 import SaleMap from '../components/sales/SaleMap';
 import MobileDiscovery from '../components/sales/MobileDiscovery';
-import DiscoveryDropdowns from '../components/sales/DiscoveryDropdowns';
 import { startOfDay, endOfDay, startOfWeek, endOfWeek, addDays, isWithinInterval } from 'date-fns';
 import PullToRefresh from '../components/PullToRefresh';
 import SignInPromptBanner from '../components/sales/SignInPromptBanner';
-import { Link } from 'react-router-dom';
 
 const CITY_PAGES = [
 { label: 'Brooklyn', url: '/stoop-sales-brooklyn', emoji: '🏙️' },

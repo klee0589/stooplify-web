@@ -9,7 +9,7 @@ import { MapPin, Calendar, Clock, ArrowRight, PlusCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
-import { format, parseISO, isToday, isTomorrow, nextSaturday, nextSunday, isSameDay } from 'date-fns';
+import { format, parseISO, nextSaturday, nextSunday, isSameDay } from 'date-fns';
 import { createPageUrl } from '@/utils';
 
 // dateFilter: 'today' | 'tomorrow' | 'saturday' | 'sunday'

@@ -10,7 +10,6 @@ import { Gift, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import FreeItemCard from '../components/free/FreeItemCard';
-import { createPageUrl } from '../utils';
 
 const CITY_CONFIG = {
   'free-stuff-nyc': {

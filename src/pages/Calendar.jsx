@@ -1,5 +1,5 @@
 import ListingSource from '@/components/sales/ListingSource';
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { activeSaleQuery } from '@/lib/listingLifecycle';

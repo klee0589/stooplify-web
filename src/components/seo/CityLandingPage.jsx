@@ -1,6 +1,6 @@
 import ListingSource from '@/components/sales/ListingSource';
 import { saleArea } from '@/lib/saleArea.mjs';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';

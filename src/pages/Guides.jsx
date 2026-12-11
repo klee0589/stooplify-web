@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import BlogCTABanner from '../components/BlogCTABanner';
 import WeekendAlertSignup from '../components/WeekendAlertSignup';
-import { createPageUrl } from '../utils';
 import { motion } from 'framer-motion';
 import { 
   Calendar, MapPin, Shield, DollarSign, 
