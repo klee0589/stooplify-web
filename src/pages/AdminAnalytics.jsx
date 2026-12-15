@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import {
   Globe, Users, Map, Eye, PlusCircle, Camera, Heart, CreditCard,
@@ -236,6 +237,12 @@ export default function AdminAnalytics() {
               <Info className="w-3.5 h-3.5" /> Hover each stage for insights
             </p>
           </div>
+          <Link
+            to="/ad-performance"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs font-medium text-[#14B8FF] hover:border-[#14B8FF]"
+          >
+            <Eye className="w-3.5 h-3.5" /> Ad clicks
+          </Link>
         </div>
 
         {/* Summary cards */}

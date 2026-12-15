@@ -104,6 +104,25 @@ export default function About() {
             <p>We strongly encourage buyers to meet sellers in public, visible locations and to bring a friend when visiting a new address. Read our full <Link to="/Legal#safety" className="text-[#14B8FF] hover:underline">Safety Guidelines</Link> for tips on staying safe at sales.
             </p>
 
+            <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>How we write and check our guides</h2>
+            <p>
+              Our guides are written and edited by the Stooplify team, and every one of them is read by a person before it
+              goes live. We do not publish auto-generated articles to fill out the site. Each guide answers a specific
+              question a buyer or seller actually asked us: whether a permit is needed, what to charge for a dresser,
+              which blocks to walk on a Saturday morning.
+            </p>
+            <p>
+              Where a guide makes a factual claim about rules, fees or transit, we link to the source so you can check it
+              yourself: NYC311, the MTA, or the agency that sets the rule. Prices and schedules change, so we revisit the
+              seasonal guides at the start of each sale season.
+            </p>
+            <p>
+              Listings work differently from guides. A host-written listing comes from the seller. An imported listing is a
+              lead that we check for a real date, a real city and a working photo before it appears, and we remove listings
+              whose dates have passed or whose source no longer exists. If something is wrong, tell us and we will correct
+              or remove it. Corrections are handled within two business days.
+            </p>
+
             <h2 className="text-2xl font-bold text-[#2E3A59] dark:text-white mt-10" style={{ fontFamily: 'Poppins, sans-serif' }}>Contact Us</h2>
             <p>
               We'd love to hear from you — whether you have feedback, a partnership idea, or just want to say hello. Reach us at <a href="mailto:klee0589@gmail.com" className="text-[#14B8FF] hover:underline">klee0589@gmail.com</a> or visit our <Link to="/contact" className="text-[#14B8FF] hover:underline">Contact page</Link>.

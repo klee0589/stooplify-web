@@ -16,6 +16,7 @@ import FreeStuffCity from './pages/FreeStuffCity';
 import GuidesPostFreeStuff from './pages/guides-post-free-stuff';
 import GuidesSellingVsGiving from './pages/guides-selling-vs-giving';
 import AdminAnalytics from './pages/AdminAnalytics';
+import AdPerformance from './pages/AdPerformance';
 import StoopSalesParkSlope from './pages/StoopSalesParkSlope';
 import StoopSalesWilliamsburg from './pages/StoopSalesWilliamsburg';
 import StoopSalesBushwick from './pages/stoop-sales-bushwick';
@@ -103,6 +104,7 @@ const AuthenticatedApp = () => {
       <Route path="/guides-post-free-stuff" element={<LayoutWrapper currentPageName="guides-post-free-stuff"><GuidesPostFreeStuff /></LayoutWrapper>} />
       <Route path="/guides-selling-vs-giving" element={<LayoutWrapper currentPageName="guides-selling-vs-giving"><GuidesSellingVsGiving /></LayoutWrapper>} />
       <Route path="/admin-analytics" element={<LayoutWrapper currentPageName="admin-analytics"><AdminAnalytics /></LayoutWrapper>} />
+      <Route path="/ad-performance" element={<LayoutWrapper currentPageName="ad-performance"><AdPerformance /></LayoutWrapper>} />
       <Route path="/stoop-sales-park-slope" element={<LayoutWrapper currentPageName="stoop-sales-park-slope"><StoopSalesParkSlope /></LayoutWrapper>} />
       <Route path="/stoop-sales-williamsburg" element={<LayoutWrapper currentPageName="stoop-sales-williamsburg"><StoopSalesWilliamsburg /></LayoutWrapper>} />
       <Route path="/stoop-sales-bushwick" element={<LayoutWrapper currentPageName="stoop-sales-bushwick"><StoopSalesBushwick /></LayoutWrapper>} />
