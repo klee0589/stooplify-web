@@ -34,6 +34,10 @@ export default function WeekendSales() {
     return `${format(sat, 'MMM d')} – ${format(sun, 'MMM d')}`;
   })();
 
+  // November through March: the outdoor season is over, so an empty weekend is
+  // expected rather than a sign the site is broken.
+  const isOffSeason = [10, 11, 0, 1, 2].includes(new Date().getMonth());
+
   return (
     <section className="py-12 md:py-16 bg-gradient-to-b from-background to-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -78,9 +82,27 @@ export default function WeekendSales() {
             <h3 className="text-lg font-semibold text-foreground mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
               No sales listed for this weekend yet
             </h3>
-            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-              Hosting a sale? Add the date and neighborhood so shoppers can plan ahead.
+            <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+              {isOffSeason
+                ? 'NYC stoop sale season runs from late April through October, and the weeks around the holidays are the quietest of the year. Sales still appear — moving sales, apartment cleanouts and indoor estate sales — so check the map and the calendar rather than waiting for a Saturday morning.'
+                : 'Hosting a sale? Add the date and neighborhood so shoppers can plan ahead.'}
             </p>
+            {isOffSeason ? (
+              <div className="grid sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-6 text-left">
+                <Link to="/yard-sales" className="p-4 bg-background border border-border rounded-xl hover:border-primary transition-colors">
+                  <p className="font-semibold text-foreground text-sm mb-1">Check the live map</p>
+                  <p className="text-xs text-muted-foreground">Every upcoming sale, wherever it is.</p>
+                </Link>
+                <Link to="/free-items" className="p-4 bg-background border border-border rounded-xl hover:border-primary transition-colors">
+                  <p className="font-semibold text-foreground text-sm mb-1">Free curbside finds</p>
+                  <p className="text-xs text-muted-foreground">Giveaways keep going through winter.</p>
+                </Link>
+                <Link to="/guides-pricing-yard-sale-items" className="p-4 bg-background border border-border rounded-xl hover:border-primary transition-colors">
+                  <p className="font-semibold text-foreground text-sm mb-1">Plan next season</p>
+                  <p className="text-xs text-muted-foreground">Price your items and print tags now.</p>
+                </Link>
+              </div>
+            ) : null}
             <Link
               to="/add-yard-sale"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors"

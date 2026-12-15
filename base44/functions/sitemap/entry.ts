@@ -130,8 +130,10 @@ Deno.serve(async (req) => {
     <priority>${page.priority}</priority>
   </url>`).join('\n');
 
-  // Individual sale pages — only if they have a real detail route
-  const saleEntries = yardsales.map(sale => {
+  // Individual sale pages. Imported listings are served with noindex, so submitting
+  // them here contradicts the page itself and reports as "Submitted URL marked
+  // noindex" in Search Console — a low-value signal rather than a helpful one.
+  const saleEntries = yardsales.filter(sale => !sale.is_imported).map(sale => {
     const lastmod = sale.updated_date
       ? new Date(sale.updated_date).toISOString().split('T')[0]
       : today;
