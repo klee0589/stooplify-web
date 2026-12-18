@@ -115,8 +115,7 @@ export default function CityLandingPage({ config }) {
         description={metaDescription}
         keywords={keywords}
         url={canonicalUrl}
-        structuredData={structuredData}
-        noindex={!isLoading && sales.length === 0} />
+        structuredData={structuredData} />
 
 
       {/* Hero */}

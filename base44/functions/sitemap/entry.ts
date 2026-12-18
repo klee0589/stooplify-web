@@ -111,19 +111,13 @@ Deno.serve(async (req) => {
     <priority>${page.priority}</priority>
   </url>`;
 
-  // A landing page is only worth submitting while a live sale actually matches
-  // it. Submitting empty directory pages is what triggers a low-value verdict.
-  const landingWithInventory = landingPages.filter((page) => {
-    if (!page.states && !page.places) return yardsales.length > 0;
-    return yardsales.some((sale) => {
-      if (page.states && !page.states.includes((sale.state || '').toUpperCase())) return false;
-      if (!page.places) return true;
-      const haystack = `${sale.city || ''} ${sale.general_location || ''} ${sale.zip_code || ''}`.toLowerCase();
-      return page.places.some((place) => haystack.includes(place));
-    });
-  });
+  // Every landing page carries its own borough or neighborhood content, so it is
+  // worth submitting year-round rather than only in the weeks when a sale happens
+  // to match it. These pages stay indexable regardless of current inventory.
+  // Deduplicated by URL: a repeated <loc> is a sitemap error of its own.
+  const uniqueLandingPages = [...new Map(landingPages.map(page => [page.url, page])).values()];
 
-  const staticEntries = [...staticPages, ...landingWithInventory].map(page => `  <url>
+  const staticEntries = [...staticPages, ...uniqueLandingPages].map(page => `  <url>
     <loc>${page.url}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
