@@ -5,7 +5,7 @@ import { createPageUrl } from '../../utils';
 import { MapPin, Plus, ArrowRight, Sparkles, Loader2, Snowflake } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/lib/trackEvent';
-import { activeSaleQuery } from '@/lib/listingLifecycle';
+import { activeSaleQuery, localDateStr } from '@/lib/listingLifecycle';
 import { toast } from "sonner";
 import { useTranslation } from '../translations';
 import { useQuery } from '@tanstack/react-query';
@@ -30,12 +30,15 @@ export default function HeroSection() {
   const t = useTranslation(language);
 
   const { data: statsData, isLoading: statsLoading } = useQuery({
-    queryKey: ['heroStats'],
+    queryKey: ['heroStats', 'count'],
     queryFn: async () => {
-      const sales = await base44.entities.YardSale.filter(activeSaleQuery({ status: 'approved' }), '-date', 500);
-      const now = new Date();
-      const liveSales = sales.filter((sale) => new Date(`${sale.date}T23:59:59`) >= now);
-      return { activeSales: liveSales.length };
+      // Count on the server. Reading 500 records just to show a number was slow and
+      // silently capped the stat, and a page that loads no rows reported 0.
+      const activeSales = await base44.entities.YardSale.count(activeSaleQuery({
+        status: 'approved',
+        date: { $gte: localDateStr() },
+      }));
+      return { activeSales };
     },
     staleTime: 120000
   });
