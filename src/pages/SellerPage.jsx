@@ -183,7 +183,7 @@ export default function SellerPage() {
                         <Star key={star} className={`w-4 h-4 ${star <= review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} />
                       ))}
                     </div>
-                    <span className="text-xs text-gray-400">{review.user_email?.split('@')[0]}</span>
+                    {review.attended && <span className="text-xs text-gray-400">Verified shopper</span>}
                   </div>
                   {review.comment && <p className="text-sm text-gray-600 dark:text-gray-300">{review.comment}</p>}
                 </div>
