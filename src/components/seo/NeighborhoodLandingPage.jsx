@@ -42,7 +42,8 @@ export default function NeighborhoodLandingPage({ config }) {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
-      <SEO title={metaTitle} description={metaDescription} keywords={keywords} url={canonicalUrl} structuredData={structuredData} />
+      {/* Thin until it has real listings: keep it out of the index while empty. */}
+      <SEO title={metaTitle} description={metaDescription} keywords={keywords} url={canonicalUrl} noindex={!isLoading && sales.length === 0} structuredData={structuredData} />
 
       {/* Hero */}
       <div className="bg-gradient-to-br from-[#1a2842] to-[#14B8FF] text-white pt-32 md:pt-36 pb-20">

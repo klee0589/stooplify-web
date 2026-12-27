@@ -80,11 +80,13 @@ export default function WeekendSalesPage({ config }) {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
+      {/* An empty weekend page is thin content, so only index it when it has sales. */}
       <SEO
         title={dynamicMetaTitle}
         description={metaDescription}
         keywords={keywords}
         url={canonicalUrl}
+        noindex={!isLoading && !isError && sales.length === 0}
         structuredData={structuredData}
       />
 

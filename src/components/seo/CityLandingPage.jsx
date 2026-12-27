@@ -110,11 +110,14 @@ export default function CityLandingPage({ config }) {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
+      {/* A location page with no live sales is a thin page. It stays usable for
+          visitors, but it should not be indexed until it has listings to show. */}
       <SEO
         title={metaTitle}
         description={metaDescription}
         keywords={keywords}
         url={canonicalUrl}
+        noindex={!isLoading && sales.length === 0}
         structuredData={structuredData} />
 
 

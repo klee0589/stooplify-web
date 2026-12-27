@@ -111,13 +111,28 @@ Deno.serve(async (req) => {
     <priority>${page.priority}</priority>
   </url>`;
 
-  // Every landing page carries its own borough or neighborhood content, so it is
-  // worth submitting year-round rather than only in the weeks when a sale happens
-  // to match it. These pages stay indexable regardless of current inventory.
-  // Deduplicated by URL: a repeated <loc> is a sitemap error of its own.
+  // A directory page with nothing in it is thin content, and submitting empty
+  // pages is what gets a site flagged for low value content. Location pages are
+  // therefore submitted only while they have a live sale to show; the editorial
+  // pages above are always submitted. Deduplicated by URL: a repeated <loc> is a
+  // sitemap error of its own.
   const uniqueLandingPages = [...new Map(landingPages.map(page => [page.url, page])).values()];
 
-  const staticEntries = [...staticPages, ...uniqueLandingPages].map(page => `  <url>
+  const pageHasInventory = (page: any) => {
+    const wantsFree = /free-(items|stuff)/.test(page.url);
+    return yardsales.some(sale => {
+      if (!!sale.is_free_item !== wantsFree) return false;
+      if (!page.states) return true;
+      if (!page.states.includes(sale.state)) return false;
+      if (!page.places) return true;
+      const haystack = `${sale.city || ''} ${sale.general_location || ''}`.toLowerCase();
+      return page.places.some((place: string) => haystack.includes(place));
+    });
+  };
+
+  const liveLandingPages = uniqueLandingPages.filter(pageHasInventory);
+
+  const staticEntries = [...staticPages, ...liveLandingPages].map(page => `  <url>
     <loc>${page.url}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
